@@ -247,9 +247,9 @@ def generator_transfer(r: Results) -> List[Table]:
 def action_rules(r: Results) -> Table:
     t = Table(
         "Training the way it acts",
-        ["Layout", "Population", "Ensemble, argmax (noisy weights)", "Ensemble, argmax (annealed temperature)", "Policy selection, sampled", "Policy selection, argmax"],
+        ["Layout", "Population", "Ensemble, argmax (noisy weights)", "Policy selection, sampled", "Policy selection, argmax"],
         "Each cell: trained with the evaluation's action rule minus trained by sampling from the mixture, both evaluated "
-        "the same way, on the biased partners. The annealed rule was run on `s2-mix` only, on two layouts.",
+        "the same way, on the biased partners. The annealed-temperature rule has its own table.",
     )
     for layout in LAYOUTS:
         for population, arm in MAIN_ARMS.items():
@@ -260,7 +260,6 @@ def action_rules(r: Results) -> Table:
                     r.difference(layout, population, f"{arm}-{rule}/{method}", f"{arm}/{method}")
                     for rule, method in (
                         ("argmax", "adaptive_ensemble_argmax"),
-                        ("anneal", "adaptive_ensemble_argmax"),
                         ("select", "policy_selection"),
                         ("select_argmax", "policy_selection_argmax"),
                     )
@@ -354,6 +353,43 @@ def mixed_populations_other_groups(r: Results) -> Table:
     return t
 
 
+ANNEAL_POPULATIONS = {"hsp-w1": "actor_critic-sp+biased", "s2-mix": "actor_critic-sp+biased", "mix-g4s8": "actor_critic-sp+biased", "traj-full10": "actor_critic-sp"}
+ANNEAL_SCHEDULES = (("anneal", "1 to 0.3"), ("anneal0.5", "1 to 0.5"), ("anneal0.7", "1 to 0.7"), ("anneal0.5-0.5", "0.5 throughout"))
+
+
+def annealing(r: Results) -> List[Table]:
+    """Saurav's anneal rule: sample from softmax(log(mixture) / T) while training."""
+    schedules = Table(
+        "Annealed temperature against training by sampling",
+        ["Layout", "Population"] + [f"T {label}" for _, label in ANNEAL_SCHEDULES],
+        "Argmax actions, biased partners. Each cell: trained at the annealed temperature minus trained by sampling (T = 1).",
+    )
+    for layout in LAYOUTS:
+        for population, arm in ANNEAL_POPULATIONS.items():
+            cells = [r.difference(layout, population, f"{arm}-{rule}/adaptive_ensemble_argmax", f"{arm}/adaptive_ensemble_argmax") for rule, _ in ANNEAL_SCHEDULES]
+            if any(cells):
+                schedules.add(code(layout), code(population), *[c if c else "not run" for c in cells])
+    arm, method = "actor_critic-sp+biased", "adaptive_ensemble_argmax"
+    warm = Table(
+        "Annealing from a trained network: `hsp-w1`",
+        ["Layout", "Original", "Sampling, 1000 more", "Annealed 1 to 0.5, 1000 more", "Annealed minus sampling, from the same start", "Sampling 1000 more minus original", "From the trained network minus from scratch (both annealed)"],
+        "Argmax actions, biased partners. Both continuations start from each seed of the original run, which trained 1000 "
+        "iterations by sampling; \"from scratch\" is the annealed 1 to 0.5 run without a warm start.",
+        text_columns=1,
+    )
+    for layout in LAYOUTS:
+        warm.add(
+            code(layout),
+            r.mean(layout, "hsp-w1", f"{arm}/{method}"),
+            r.mean(layout, "hsp-w1", f"{arm}-ft/{method}"),
+            r.mean(layout, "hsp-w1", f"{arm}-anneal0.5-ft/{method}"),
+            r.difference(layout, "hsp-w1", f"{arm}-anneal0.5-ft/{method}", f"{arm}-ft/{method}"),
+            r.difference(layout, "hsp-w1", f"{arm}-ft/{method}", f"{arm}/{method}"),
+            r.difference(layout, "hsp-w1", f"{arm}-anneal0.5-ft/{method}", f"{arm}-anneal0.5/{method}"),
+        )
+    return [schedules, warm]
+
+
 def reinforce(r: Results) -> Table:
     t = Table(
         "Actor-critic against REINFORCE",
@@ -385,6 +421,7 @@ TABLES = {
     "policy_selection": policy_selection,
     "mixed_populations": mixed_populations,
     "mixed_populations_other_groups": mixed_populations_other_groups,
+    "annealing": annealing,
     "reinforce": reinforce,
 }
 
