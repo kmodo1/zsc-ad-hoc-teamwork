@@ -3,6 +3,7 @@
 # of ZSC-Eval's shell/train_traj_stage_1.sh. The population file is written to scratch
 # so that the policy pool itself stays read-only.
 #
+# Usage, from the repository root:
 #   sbatch -J <name> --ntasks=16 --mem=64gb --time=3-00:00:00 adhoc_teamwork/slurm/run.sbatch \
 #       bash adhoc_teamwork/slurm/train_traj_population.sh <layout> [size] [seed]
 #

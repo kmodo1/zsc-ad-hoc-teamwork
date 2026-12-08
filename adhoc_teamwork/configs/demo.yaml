@@ -1,6 +1,9 @@
-# Fast-running settings used to produce results/ in this repository and in
-# CI. Suitable for a laptop CPU in a few minutes; not meant to produce a
-# fully-converged population. See configs/cluster.yaml for the real experiments.
+# Fast-running settings of the gridworld demo in results/. Suitable for a laptop CPU
+# in a few minutes; not meant to produce a fully-converged population. See
+# configs/cluster.yaml for the real experiments.
+#
+# Usage: nothing reads this file. Pass these values to the scripts in the gridworld
+# quickstart (docs/USER_GUIDE.md).
 population:
   n_policies: 3
   n_iterations: 250

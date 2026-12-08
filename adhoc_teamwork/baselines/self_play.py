@@ -8,11 +8,12 @@ member of the trained population (``population/policy_pool.py``), wrapped
 for inference with :class:`NNAgent` and evaluated zero-shot against a
 partner it never trained with. Our self-play PPO trainer already is a
 (decentralized-critic) MAPPO-style algorithm, so the "self-play" and
-"single-policy MAPPO" baselines from the proposal coincide in this
-simplified codebase; a distinct centralized-critic MAPPO variant would be
-a natural extension on the real Overcooked env (see ``envs/README`` /
-``zsceval_adapter.py``) where observations and shared state actually
-differ.
+"single-policy MAPPO" baselines from the proposal coincide on the gridworld.
+On real Overcooked, the MAPPO baseline is ZSC-Eval's own trained agents
+(``experiment.baseline_paths``).
+
+Usage:
+    agent = self_play_baseline_agent(pool["policy_0"])
 """
 
 from __future__ import annotations
@@ -24,4 +25,5 @@ from adhoc_teamwork.policies.nn_agent import NNAgent
 
 
 def self_play_baseline_agent(policy: ActorCritic, device: torch.device = torch.device("cpu")) -> NNAgent:
+    """One population member, acting on its own."""
     return NNAgent(policy, device=device)

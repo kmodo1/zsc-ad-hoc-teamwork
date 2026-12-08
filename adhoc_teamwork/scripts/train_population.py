@@ -11,14 +11,16 @@ from __future__ import annotations
 
 import argparse
 import time
+from typing import List, Optional
 
 from adhoc_teamwork.envs.gridworld_overcooked import OvercookedGridworld
 from adhoc_teamwork.population.policy_pool import train_population
 from adhoc_teamwork.training.ppo_trainer import PPOConfig
 
 
-def main():
-    parser = argparse.ArgumentParser()
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
+    """Command-line arguments (``argv`` defaults to ``sys.argv``)."""
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=str, default="results/population")
     parser.add_argument("--n-policies", type=int, default=3)
     parser.add_argument("--n-iterations", type=int, default=200)
@@ -29,7 +31,12 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--no-reward-shaping", action="store_true")
     parser.add_argument("--quiet", action="store_true")
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main(argv: Optional[List[str]] = None) -> None:
+    """Train the population and save it to ``--out``."""
+    args = parse_args(argv)
 
     env = OvercookedGridworld(horizon=args.horizon, reward_shaping=not args.no_reward_shaping)
     cfg = PPOConfig(hidden_size=args.hidden_size, entropy_coef=args.entropy_coef)

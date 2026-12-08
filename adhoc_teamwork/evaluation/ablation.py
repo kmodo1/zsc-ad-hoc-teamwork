@@ -1,4 +1,4 @@
-"""Ablation: adaptive (learned) weighting vs. uniform weighting over the
+"""Gridworld ablation: adaptive (learned) weighting vs. uniform weighting over the
 *same* sub-policy ensemble (Section 4: "We may additionally do ablation
 tests to test individual components of the algorithm (e.g., with uniform
 weighting instead of the adaptive weighting network)").
@@ -8,6 +8,10 @@ the population of sub-policies fixed -- as opposed to
 ``baselines/static_ensemble.py`` more generally, this ablation is always
 run on the exact same sub-policy list as the adaptive ensemble it's being
 compared to.
+
+Usage (see scripts/run_ablation.py for the command line):
+    results = run_ablation(env, sub_policies, encoder, weighting_net, partners)
+    summarize(results)  # {"adaptive_weighting": mean, "uniform_weighting": mean}
 """
 
 from __future__ import annotations
@@ -33,17 +37,22 @@ def run_ablation(
     n_episodes_per_partner: int = 5,
     seed0: int = 9000,
 ) -> Dict[str, List[float]]:
-    results = {"adaptive_weighting": [], "uniform_weighting": []}
+    """Returns {variant: [team return for every (partner, episode)]}. Both variants
+    play each (partner, episode) from the same environment seed."""
+    variants = {
+        "adaptive_weighting": lambda: AdaptiveEnsembleAgent(sub_policies, encoder, weighting_net),
+        "uniform_weighting": lambda: StaticEnsembleAgent(sub_policies),
+    }
+    results: Dict[str, List[float]] = {name: [] for name in variants}
     ep = 0
     for partner in partners:
-        for e in range(n_episodes_per_partner):
-            traj_adaptive = run_episode(env, [AdaptiveEnsembleAgent(sub_policies, encoder, weighting_net), partner], seed=seed0 + ep)
-            traj_uniform = run_episode(env, [StaticEnsembleAgent(sub_policies), partner], seed=seed0 + ep)
-            results["adaptive_weighting"].append(traj_adaptive.team_return)
-            results["uniform_weighting"].append(traj_uniform.team_return)
+        for _ in range(n_episodes_per_partner):
+            for name, make_agent in variants.items():
+                results[name].append(run_episode(env, [make_agent(), partner], seed=seed0 + ep).team_return)
             ep += 1
     return results
 
 
 def summarize(results: Dict[str, List[float]]) -> Dict[str, float]:
+    """Mean return of each variant."""
     return {name: float(np.mean(vals)) for name, vals in results.items()}

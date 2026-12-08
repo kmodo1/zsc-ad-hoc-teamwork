@@ -10,12 +10,16 @@ meaningful testbed for the adaptive ensemble.
 
 This keeps the same role as ``zsceval``'s ``PolicyPool`` (register/save/load
 a named set of policies) but is deliberately minimal.
+
+Usage:
+    pool = train_population(env, n_policies=3)
+    pool.save("results/population")
+    policy = PolicyPool.load("results/population")["policy_0"]
 """
 
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
 from typing import Dict, List
 
 import torch
@@ -25,17 +29,18 @@ from adhoc_teamwork.policies.networks import ActorCritic
 from adhoc_teamwork.training.ppo_trainer import PPOConfig, train_self_play
 
 
-@dataclass
 class PolicyPool:
-    policies: Dict[str, ActorCritic]
+    """Policies by name, in the order they were added."""
 
     def __init__(self):
-        self.policies = {}
+        self.policies: Dict[str, ActorCritic] = {}
 
-    def add(self, name: str, policy: ActorCritic):
+    def add(self, name: str, policy: ActorCritic) -> None:
+        """Register a policy, replacing any of the same name."""
         self.policies[name] = policy
 
     def names(self) -> List[str]:
+        """Names in the order they were added."""
         return list(self.policies.keys())
 
     def __getitem__(self, name: str) -> ActorCritic:
@@ -44,7 +49,8 @@ class PolicyPool:
     def __len__(self):
         return len(self.policies)
 
-    def save(self, path: str):
+    def save(self, path: str) -> None:
+        """Write one ``<name>.pt`` per policy (:class:`ActorCritic` only)."""
         os.makedirs(path, exist_ok=True)
         for name, policy in self.policies.items():
             torch.save(
@@ -59,6 +65,7 @@ class PolicyPool:
 
     @classmethod
     def load(cls, path: str) -> "PolicyPool":
+        """Read a directory written by :meth:`save`, in alphabetical order."""
         pool = cls()
         for fname in sorted(os.listdir(path)):
             if not fname.endswith(".pt"):

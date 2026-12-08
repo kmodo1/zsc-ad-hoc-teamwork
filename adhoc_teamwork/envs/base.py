@@ -5,6 +5,12 @@ Every environment used in this project (the lightweight gridworld in
 ``ZSC-Eval`` via ``zsceval_adapter.py``) implements this small, explicit
 interface so that policies, the trajectory encoder, and the evaluation code
 never need to know which concrete environment they are talking to.
+
+Usage (to add an environment, subclass TwoAgentEnv):
+    env = MyEnv()
+    obs = env.reset(seed=0)                # (2, obs_dim)
+    result = env.step([action_0, action_1])
+    result.obs, result.team_reward, result.done
 """
 
 from __future__ import annotations
@@ -40,7 +46,7 @@ class TwoAgentEnv:
     num_actions: int
     num_agents: int = NUM_AGENTS
 
-    def reset(self, seed: int | None = None) -> np.ndarray:
+    def reset(self, seed: Optional[int] = None) -> np.ndarray:
         """Return initial observations, shape (num_agents, obs_dim)."""
         raise NotImplementedError
 

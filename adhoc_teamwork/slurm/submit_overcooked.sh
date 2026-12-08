@@ -3,8 +3,10 @@
 # layout and population, then a train-then-evaluate chain per training seed.
 # Everything is resumable, so re-running this after a failure is safe.
 #
-# From the repo root:
+# Usage, from the repository root (settings are environment variables):
 #   bash adhoc_teamwork/slurm/submit_overcooked.sh
+#   POPULATION=hsp-w1 ARMS="actor_critic:sp+biased cmaes:sp+biased" SEEDS="0 1 2 3 4" ONLY=train \
+#       bash adhoc_teamwork/slurm/submit_overcooked.sh
 #
 # Environment overrides:
 #   LAYOUTS, POPULATION, ARMS, SEEDS, N_ITERATIONS, EPISODES_PER_ITERATION,
@@ -24,6 +26,9 @@
 #
 # An arm is <estimator>:<train partner set>[:<encoder ablation>[:<action rule>[:ft]]],
 # e.g. actor_critic:sp, actor_critic:sp:memoryless or actor_critic:no-biased:none:argmax.
+# The ablation "static" learns one constant weight vector with the same trainer.
+# The estimator "cmaes" instead evolves one (scripts/evolve_static_weights.py), scoring
+# candidates with the action rule "sample" or "argmax", e.g. cmaes:sp+biased:none:argmax.
 # The anneal rule (e.g. actor_critic:sp+biased:none:anneal) samples actions at a temperature
 # annealed from 1 to TEMPERATURE_END, to train the weights for the argmax rule. anneal@0.5
 # anneals from 1 to 0.5, and anneal@0.5-0.5 holds the temperature at 0.5 throughout.
@@ -97,10 +102,26 @@ for layout in $LAYOUTS; do
                 init_args=()
                 [ "$init" == "ft" ] && init_args=(--init-from "$dir/$base_arm/seed$seed/train_state.pt")
                 job_name="$layout-$POPULATION-$arm_name-$seed"
-                eval_cmd=(python -m adhoc_teamwork.scripts.benchmark_overcooked --what ensemble --layout "$layout" --population "$POPULATION"
-                    --ensemble "$out/ensemble.pt" --seed "$seed" --out "$out/eval")
+                if [ "$estimator" == "cmaes" ]; then
+                    result="$out/weights.json"
+                    train_cmd=(python -m adhoc_teamwork.scripts.evolve_static_weights --env overcooked --layout "$layout"
+                        --population "$POPULATION" --train-partners "$partners" --action-rule "$rule"
+                        --device cuda --seed "$seed" --out "$out")
+                    eval_cmd=(python -m adhoc_teamwork.scripts.benchmark_overcooked --what static --layout "$layout" --population "$POPULATION"
+                        --weights "$result" --seed "$seed" --out "$out/eval")
+                else
+                    result="$out/ensemble.pt"
+                    train_cmd=(python -m adhoc_teamwork.scripts.train_adaptive_ensemble --env overcooked --layout "$layout"
+                        --population "$POPULATION" --train-partners "$partners" --advantage "$estimator" --encoder-ablation "$ablation"
+                        --action-rule "$rule" --temperature-start "$t_start" --temperature-end "$t_end" "${init_args[@]}"
+                        --n-iterations "$N_ITERATIONS" --episodes-per-iteration "$EPISODES_PER_ITERATION"
+                        --partners-per-iteration "$PARTNERS_PER_ITERATION" --embed-dim 32 --encoder-hidden 64 --weighting-hidden 64
+                        --device cuda --seed "$seed" --out "$out")
+                    eval_cmd=(python -m adhoc_teamwork.scripts.benchmark_overcooked --what ensemble --layout "$layout" --population "$POPULATION"
+                        --ensemble "$result" --seed "$seed" --out "$out/eval")
+                fi
                 if wants reeval; then
-                    if [ -f "$out/ensemble.pt" ]; then
+                    if [ -f "$result" ]; then
                         sbatch --parsable -J "adhoc-eval-$job_name" $DEP "$RUN" "${eval_cmd[@]}"
                     else
                         echo "not trained yet, skipping: $out" >&2
@@ -110,11 +131,7 @@ for layout in $LAYOUTS; do
                 # One job trains, then evaluates: both resume after preemption, and
                 # it halves the number of queued jobs (scavenger allows 500 per user).
                 sbatch --parsable -J "adhoc-train-$job_name" $TRAIN_DEP "$RUN" bash adhoc_teamwork/slurm/chain.sh \
-                    python -m adhoc_teamwork.scripts.train_adaptive_ensemble --env overcooked --layout "$layout" \
-                    --population "$POPULATION" --train-partners "$partners" --advantage "$estimator" --encoder-ablation "$ablation" \
-                    --action-rule "$rule" --temperature-start "$t_start" --temperature-end "$t_end" "${init_args[@]}" --n-iterations "$N_ITERATIONS" --episodes-per-iteration "$EPISODES_PER_ITERATION" \
-                    --partners-per-iteration "$PARTNERS_PER_ITERATION" --embed-dim 32 --encoder-hidden 64 --weighting-hidden 64 \
-                    --device cuda --seed "$seed" --out "$out" ::: "${eval_cmd[@]}"
+                    "${train_cmd[@]}" ::: "${eval_cmd[@]}"
             done
         done
     fi

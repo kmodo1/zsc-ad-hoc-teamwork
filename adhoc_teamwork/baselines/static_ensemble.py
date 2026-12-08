@@ -1,10 +1,18 @@
-"""Static-ensemble baseline: combines the same frozen sub-policies as the
-adaptive ensemble, but with fixed, uniform weights that never change based
-on the partner. This isolates how much of the adaptive ensemble's benefit
-(if any) actually comes from *adapting* its weights, as opposed to simply
-averaging over a diverse population (Section 4: "compare the adaptive
-ensemble against self-play, static ensembles, and policy-selection
+"""Fixed-weight baselines: the same frozen sub-policies as the adaptive ensemble,
+combined with weights that never change based on the partner (Section 4: "compare
+the adaptive ensemble against self-play, static ensembles, and policy-selection
 baselines").
+
+* :class:`StaticEnsembleAgent` with uniform weights isolates how much of the adaptive
+  ensemble's benefit comes from learning weights at all, as opposed to averaging
+  over a diverse population.
+* With weights learned by ``training/evolve_static_weights.py``, it isolates how
+  much comes from *adapting* them, as opposed to favoring the better sub-policies.
+* :class:`VoteEnsembleAgent` replaces averaging by a majority vote.
+
+Usage:
+    uniform = StaticEnsembleAgent(sub_policies, argmax_actions=True)
+    learned = StaticEnsembleAgent(sub_policies, weights=np.array([0.7, 0.2, 0.1]))
 """
 
 from __future__ import annotations
@@ -19,14 +27,32 @@ from adhoc_teamwork.policies.agent_api import TorchPolicyAgent
 
 
 class StaticEnsembleAgent(TorchPolicyAgent):
-    def __init__(self, sub_policies, weights: Optional[np.ndarray] = None, device: torch.device = torch.device("cpu"), argmax_actions: bool = False):
+    """Acts with the weighted mixture of its sub-policies, at weights that never change.
+
+    ``weights``: (K,), uniform by default. A (B, K) array instead gives each of B
+    parallel episodes its own weights, which is how many candidate weight vectors
+    are scored in one batch (``training/evolve_static_weights.py``).
+    """
+
+    def __init__(
+        self,
+        sub_policies,
+        weights: Optional[np.ndarray] = None,
+        device: torch.device = torch.device("cpu"),
+        argmax_actions: bool = False,
+    ):
         super().__init__(device, argmax_actions)
         self.sub_policies = sub_policies
-        self.weights = weights if weights is not None else np.full(len(sub_policies), 1.0 / len(sub_policies), dtype=np.float32)
-        assert len(self.weights) == len(sub_policies)
-        self._weights_t = torch.as_tensor(self.weights, dtype=torch.float32, device=device).unsqueeze(0)
+        self.weights = (
+            weights if weights is not None else np.full(len(sub_policies), 1.0 / len(sub_policies), dtype=np.float32)
+        )
+        assert np.shape(self.weights)[-1] == len(sub_policies), "need one weight per sub-policy"
+        self._weights_t = torch.as_tensor(self.weights, dtype=torch.float32, device=device).reshape(
+            -1, len(sub_policies)
+        )
 
     def reset(self, batch_size: int = 1) -> None:
+        """Start ``batch_size`` new episodes."""
         self._sub_rnn_states = [p.initial_state(batch_size, self.device) for p in self.sub_policies]
 
     def _forward_probs(self, obs_t, available_t):

@@ -1,0 +1,32 @@
+# Tool settings for this repository (pytest and ruff). Nothing here is installed:
+# run the code from the repository root, see docs/USER_GUIDE.md.
+#
+# Usage:
+#   pytest                                    # every test
+#   ruff check adhoc_teamwork && ruff format --check adhoc_teamwork
+
+[tool.pytest.ini_options]
+# ZSC-Eval/ is vendored third-party code with its own tests.
+testpaths = ["adhoc_teamwork/tests"]
+markers = [
+    "integration: plays a whole pipeline end to end, rather than testing one unit",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["ZSC-Eval"]
+
+[tool.ruff.lint]
+# Errors, unused names, import order, and missing docstrings.
+select = ["E", "F", "I", "D1"]
+ignore = [
+    "E501",  # the formatter wraps code at line-length; only long message strings exceed it
+    "E731",  # short lambdas assigned to a name
+    "D105",  # magic methods
+    "D107",  # __init__: the class docstring describes it
+]
+
+[tool.ruff.lint.per-file-ignores]
+# A test's name says what it checks.
+"adhoc_teamwork/tests/**" = ["D101", "D102", "D103"]

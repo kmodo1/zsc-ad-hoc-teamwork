@@ -9,6 +9,11 @@ types without caring which one they are.
 Agents can run a whole batch of parallel episodes at once: ``reset(n)``,
 then ``act_batch`` with arrays of shape ``(n, ...)``. ``act`` and
 ``action_probs`` are the single-episode case of the same thing.
+
+Usage (to add an agent, subclass Agent, or TorchPolicyAgent for one with networks):
+    agent.reset()
+    action = agent.act(obs)                       # every step
+    agent.observe_partner_action(partner_action)  # after every step
 """
 
 from __future__ import annotations
@@ -40,7 +45,9 @@ class Agent:
         """
         raise NotImplementedError
 
-    def act_batch(self, obs: np.ndarray, deterministic: bool = False, available_actions: Optional[np.ndarray] = None) -> np.ndarray:
+    def act_batch(
+        self, obs: np.ndarray, deterministic: bool = False, available_actions: Optional[np.ndarray] = None
+    ) -> np.ndarray:
         """``obs``: (n, obs_dim). Returns actions, shape (n,).
 
         This default suits stateless agents; recurrent ones must override it.
@@ -78,21 +85,30 @@ class TorchPolicyAgent(Agent):
 
     @torch.no_grad()
     def probs_batch(self, obs: np.ndarray, available_actions: Optional[np.ndarray] = None) -> torch.Tensor:
+        """Action distributions for a batch of observations, (B, num_actions)."""
         obs_t = torch.as_tensor(obs, dtype=torch.float32, device=self.device)
-        available_t = None if available_actions is None else torch.as_tensor(available_actions, dtype=torch.bool, device=self.device)
+        available_t = (
+            None
+            if available_actions is None
+            else torch.as_tensor(available_actions, dtype=torch.bool, device=self.device)
+        )
         return self._forward_probs(obs_t, available_t)
 
-    def act_batch(self, obs: np.ndarray, deterministic: bool = False, available_actions: Optional[np.ndarray] = None) -> np.ndarray:
+    def act_batch(
+        self, obs: np.ndarray, deterministic: bool = False, available_actions: Optional[np.ndarray] = None
+    ) -> np.ndarray:
+        """Sampled actions, or the most probable ones, for a batch of observations."""
         probs = self.probs_batch(obs, available_actions)
         if deterministic or self.argmax_actions:
             return probs.argmax(dim=-1).cpu().numpy()
         return torch.multinomial(probs, 1).squeeze(-1).cpu().numpy()
 
     def act(self, obs: np.ndarray, deterministic: bool = False, available_actions: Optional[np.ndarray] = None) -> int:
+        """The single-episode case of :meth:`act_batch`."""
         batch_mask = None if available_actions is None else available_actions[None]
         return int(self.act_batch(obs[None], deterministic, batch_mask)[0])
 
     def action_probs(self, obs: np.ndarray, available_actions: Optional[np.ndarray] = None) -> np.ndarray:
-        # NOTE: this advances the recurrent state (as does `act`).
+        """One observation's action distribution. Advances the recurrent state, as ``act`` does."""
         batch_mask = None if available_actions is None else available_actions[None]
         return self.probs_batch(obs[None], batch_mask)[0].cpu().numpy()

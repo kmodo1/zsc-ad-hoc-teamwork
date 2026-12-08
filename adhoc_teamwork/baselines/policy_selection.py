@@ -12,6 +12,11 @@ Reusing the trained encoder/weighting network (rather than training a
 wholly separate selection mechanism) keeps the comparison to the adaptive
 ensemble controlled: the only thing that differs is soft mixing vs. hard
 selection of the same learned partner-compatibility signal.
+
+Usage:
+    agent = PolicySelectionAgent(sub_policies, encoder, weighting_net)
+    agent.reset()
+    action = agent.act(obs)  # agent.last_selected is the sub-policy that chose it
 """
 
 from __future__ import annotations
@@ -22,11 +27,14 @@ from adhoc_teamwork.ensemble.adaptive_ensemble_agent import TrajectoryConditione
 
 
 class PolicySelectionAgent(TrajectoryConditionedAgent):
+    """Acts with the distribution of the currently highest-weighted sub-policy."""
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.last_selected = None
 
     def reset(self, batch_size: int = 1) -> None:
+        """Start ``batch_size`` new episodes."""
         super().reset(batch_size)
         self.last_selected = None
 

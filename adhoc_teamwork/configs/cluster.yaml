@@ -1,6 +1,8 @@
-# Settings for the real-Overcooked experiments on the UMIACS cluster. These are
-# what slurm/submit_overcooked.sh passes; results are in the README. Population
-# and partner choices live in experiment.py.
+# Settings for the real-Overcooked experiments on the UMIACS cluster, for reference.
+# Population and partner choices live in experiment.py.
+#
+# Usage: nothing reads this file. It documents what slurm/submit_overcooked.sh passes
+# and the defaults of scripts/evolve_static_weights.py; results are in docs/RESULTS.md.
 adaptive_ensemble:
   advantage: actor_critic
   embed_dim: 32
@@ -14,3 +16,12 @@ adaptive_ensemble:
 
 evaluation:
   n_episodes_per_partner: 20  # in each player position
+
+# The learned-static baseline: the same number of episodes as adaptive_ensemble.
+evolved_static_weights:
+  n_generations: 125
+  candidates: 16
+  episodes_per_candidate: 32
+  partners_per_generation: 16
+  sigma0: 1.0
+  # about 165 seconds per generation on one rtx2080ti: about 6 hours per run

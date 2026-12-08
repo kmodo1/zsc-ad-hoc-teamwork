@@ -2,6 +2,7 @@
 # Train one HSP pair (biased agent w0 + teammate w1) with ZSC-Eval's own trainer,
 # using the settings of ZSC-Eval's shell/train_bias_agents.sh for the "old" layouts.
 #
+# Usage, from the repository root (about an hour with 16 CPUs; cannot resume):
 #   sbatch -J <name> --ntasks=16 adhoc_teamwork/slurm/run.sbatch \
 #       bash adhoc_teamwork/slurm/train_hsp_pair.sh <layout> <exp> [replica]
 #
