@@ -10,6 +10,7 @@
 | actor_critic-sp+biased-anneal0.5/adaptive_ensemble_argmax | 161.2 | 1.4 | 3 |
 | actor_critic-sp+biased-argmax/adaptive_ensemble_argmax | 161.2 | 1.4 | 3 |
 | actor_critic-sp+biased-memoryless/adaptive_ensemble_argmax | 160.8 | 2.2 | 3 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | 160.5 | 1.2 | 5 |
 | actor_critic-sp+biased-argmax/learned_static_ensemble_argmax | 158.6 | 1.2 | 3 |
 | actor_critic-sp+biased-select_argmax/learned_static_ensemble_argmax | 158.3 | 1.6 | 3 |
 | actor_critic-sp+biased/learned_static_ensemble_argmax | 157.6 | 2.2 | 5 |
@@ -20,15 +21,19 @@
 | actor_critic-sp+biased/policy_selection_argmax | 156.7 | 1.8 | 5 |
 | static_ensemble_vote | 156.6 | 0.0 | 1 |
 | static_ensemble_argmax | 156.4 | 0.0 | 1 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | 156.4 | 0.7 | 3 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | 156.3 | 0.7 | 3 |
 | actor_critic-sp+biased-select/policy_selection_argmax | 153.5 | 2.0 | 3 |
 | actor_critic-sp+biased/policy_selection | 151.2 | 1.8 | 5 |
 | actor_critic-sp+biased-select/policy_selection | 149.5 | 1.6 | 3 |
 | actor_critic-sp+biased-anneal0.5/policy_selection_argmax | 149.4 | 1.8 | 3 |
 | best_fixed_sub_policy | 148.9 | 0.0 | 1 |
 | actor_critic-sp+biased-select_argmax/policy_selection_argmax | 146.8 | 0.2 | 3 |
+| actor_critic-sp+biased-static/policy_selection_argmax | 146.6 | 1.0 | 3 |
 | actor_critic-sp+biased-memoryless/policy_selection | 145.7 | 2.5 | 3 |
 | actor_critic-sp+biased-anneal/policy_selection_argmax | 145.2 | 2.0 | 3 |
 | actor_critic-sp+biased-argmax/policy_selection_argmax | 143.6 | 5.8 | 3 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | 143.1 | 8.4 | 5 |
 | actor_critic-sp+biased-anneal0.5/policy_selection | 142.2 | 1.7 | 3 |
 | actor_critic-sp+biased/adaptive_ensemble | 141.1 | 1.0 | 5 |
 | hsp_s36_argmax | 140.8 | 14.9 | 5 |
@@ -38,12 +43,15 @@
 | actor_critic-sp+biased/top_learned_sub_policy | 136.8 | 12.1 | 5 |
 | reinforce-sp+biased/learned_static_ensemble_argmax | 136.7 | 17.4 | 3 |
 | reinforce-sp+biased/adaptive_ensemble_argmax | 136.6 | 17.4 | 3 |
+| actor_critic-sp+biased-static/policy_selection | 136.3 | 1.0 | 3 |
 | actor_critic-sp+biased-argmax/policy_selection | 136.3 | 6.8 | 3 |
 | reinforce-sp+biased/policy_selection_argmax | 136.0 | 17.6 | 3 |
 | actor_critic-sp+biased-anneal0.5/top_learned_sub_policy | 135.9 | 0.0 | 3 |
 | actor_critic-sp+biased-memoryless/top_learned_sub_policy | 135.9 | 0.0 | 3 |
 | actor_critic-sp+biased-select_argmax/top_learned_sub_policy | 135.9 | 0.0 | 3 |
+| actor_critic-sp+biased-static/top_learned_sub_policy | 135.9 | 0.0 | 3 |
 | hsp_s36 | 134.3 | 11.1 | 5 |
+| cmaes-sp+biased/evolved_static_ensemble | 134.1 | 3.9 | 5 |
 | actor_critic-sp+biased-memoryless/adaptive_ensemble | 133.7 | 1.9 | 3 |
 | actor_critic-sp+biased-select/adaptive_ensemble | 133.3 | 3.7 | 3 |
 | actor_critic-sp+biased-anneal/top_learned_sub_policy | 132.9 | 5.2 | 3 |
@@ -58,7 +66,10 @@
 | cole_s75_argmax | 126.1 | 6.9 | 5 |
 | cole_s75 | 125.8 | 6.8 | 5 |
 | e3t | 125.6 | 6.3 | 5 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | 124.1 | 0.6 | 5 |
 | actor_critic-sp+biased-anneal/adaptive_ensemble | 121.9 | 0.6 | 3 |
+| actor_critic-sp+biased-static/adaptive_ensemble | 121.8 | 1.7 | 3 |
+| actor_critic-sp+biased-static/learned_static_ensemble | 121.7 | 1.7 | 3 |
 | actor_critic-sp+biased-select_argmax/learned_static_ensemble | 120.6 | 1.7 | 3 |
 | mep_s36_argmax | 119.1 | 10.2 | 5 |
 | mappo | 118.4 | 14.1 | 5 |
@@ -89,6 +100,7 @@
 | actor_critic-sp+biased-anneal/adaptive_ensemble_argmax | 340.6 | 1.4 | 3 |
 | actor_critic-sp+biased-select_argmax/adaptive_ensemble_argmax | 340.5 | 0.9 | 3 |
 | actor_critic-sp+biased/policy_selection_argmax | 339.9 | 1.8 | 5 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | 339.5 | 2.4 | 5 |
 | actor_critic-sp+biased-select/policy_selection_argmax | 338.4 | 0.4 | 3 |
 | actor_critic-sp+biased-select/learned_static_ensemble_argmax | 338.1 | 1.8 | 3 |
 | actor_critic-sp+biased/learned_static_ensemble_argmax | 336.8 | 3.5 | 5 |
@@ -103,6 +115,8 @@
 | oracle_best_sub_policy | 331.1 | 0.0 | 1 |
 | best_fixed_sub_policy | 331.1 | 0.0 | 1 |
 | actor_critic-sp+biased/policy_selection | 331.1 | 1.2 | 5 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | 330.8 | 3.1 | 3 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | 330.8 | 3.1 | 3 |
 | actor_critic-sp+biased-select/policy_selection | 330.2 | 1.1 | 3 |
 | actor_critic-sp+biased-select_argmax/policy_selection_argmax | 328.8 | 7.5 | 3 |
 | actor_critic-sp+biased-anneal/policy_selection_argmax | 327.4 | 11.8 | 3 |
@@ -115,8 +129,10 @@
 | reinforce-sp+biased/learned_static_ensemble_argmax | 323.7 | 12.7 | 3 |
 | reinforce-sp+biased/adaptive_ensemble_argmax | 323.7 | 12.7 | 3 |
 | mappo_argmax | 323.4 | 5.9 | 5 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | 321.8 | 9.3 | 5 |
 | actor_critic-sp+biased-select/top_learned_sub_policy | 321.7 | 16.3 | 3 |
 | mep_s36_argmax | 320.6 | 15.1 | 5 |
+| actor_critic-sp+biased-static/policy_selection_argmax | 317.6 | 0.7 | 3 |
 | fcp_s36_argmax | 317.4 | 21.0 | 5 |
 | actor_critic-sp+biased/top_learned_sub_policy | 317.4 | 11.0 | 5 |
 | actor_critic-sp+biased-select_argmax/policy_selection | 316.0 | 11.7 | 3 |
@@ -129,18 +145,24 @@
 | reinforce-sp+biased/top_learned_sub_policy | 310.2 | 12.7 | 3 |
 | fcp_s36 | 310.0 | 16.1 | 5 |
 | mep_s36 | 309.9 | 22.8 | 5 |
+| cmaes-sp+biased/evolved_static_ensemble | 309.1 | 12.9 | 5 |
 | reinforce-sp+biased/adaptive_ensemble | 308.8 | 14.2 | 3 |
 | reinforce-sp+biased/learned_static_ensemble | 308.8 | 14.3 | 3 |
 | actor_critic-sp+biased-argmax/top_learned_sub_policy | 306.6 | 6.4 | 3 |
 | actor_critic-sp+biased-select/adaptive_ensemble | 304.1 | 3.8 | 3 |
+| actor_critic-sp+biased-static/policy_selection | 303.4 | 0.8 | 3 |
 | actor_critic-sp+biased-anneal0.5/top_learned_sub_policy | 302.9 | 0.0 | 3 |
 | actor_critic-sp+biased-memoryless/top_learned_sub_policy | 302.9 | 0.0 | 3 |
 | actor_critic-sp+biased-select_argmax/top_learned_sub_policy | 302.9 | 0.0 | 3 |
+| actor_critic-sp+biased-static/top_learned_sub_policy | 302.9 | 0.0 | 3 |
 | actor_critic-sp+biased-select_argmax/adaptive_ensemble | 297.0 | 4.3 | 3 |
 | hsp_s36 | 297.0 | 19.6 | 5 |
 | single_sub_policy_argmax | 292.3 | 64.3 | 12 |
 | actor_critic-sp+biased-anneal0.5/adaptive_ensemble | 286.8 | 1.7 | 3 |
+| actor_critic-sp+biased-static/adaptive_ensemble | 281.7 | 1.3 | 3 |
+| actor_critic-sp+biased-static/learned_static_ensemble | 281.7 | 1.3 | 3 |
 | single_sub_policy | 281.6 | 61.1 | 12 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | 280.2 | 3.2 | 5 |
 | actor_critic-sp+biased-anneal/adaptive_ensemble | 280.0 | 1.0 | 3 |
 | actor_critic-sp+biased-select_argmax/learned_static_ensemble | 279.9 | 5.3 | 3 |
 | actor_critic-sp+biased-select/learned_static_ensemble | 279.1 | 1.7 | 3 |
@@ -173,7 +195,10 @@
 | actor_critic-sp+biased-argmax/learned_static_ensemble_argmax | 330.9 | 1.8 | 3 |
 | actor_critic-sp+biased/learned_static_ensemble_argmax | 330.8 | 1.3 | 5 |
 | actor_critic-sp+biased-anneal0.5/learned_static_ensemble_argmax | 330.8 | 1.4 | 3 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | 330.1 | 1.1 | 3 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | 330.1 | 1.1 | 3 |
 | cole_s75_argmax | 329.9 | 2.8 | 5 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | 328.3 | 2.3 | 5 |
 | cole_s75 | 327.0 | 3.2 | 5 |
 | actor_critic-sp+biased/policy_selection_argmax | 325.9 | 2.8 | 5 |
 | actor_critic-sp+biased-select/policy_selection_argmax | 324.8 | 0.8 | 3 |
@@ -192,8 +217,10 @@
 | reinforce-sp+biased/learned_static_ensemble_argmax | 307.4 | 7.0 | 3 |
 | reinforce-sp+biased/policy_selection_argmax | 306.8 | 7.3 | 3 |
 | mep_s36_argmax | 306.5 | 18.6 | 5 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | 306.4 | 8.7 | 5 |
 | actor_critic-sp+biased-select/top_learned_sub_policy | 305.5 | 22.9 | 3 |
 | mappo_argmax | 304.3 | 15.5 | 5 |
+| actor_critic-sp+biased-static/policy_selection_argmax | 302.7 | 0.7 | 3 |
 | hsp_s36_argmax | 301.3 | 8.5 | 5 |
 | actor_critic-sp+biased-select_argmax/policy_selection | 300.8 | 12.5 | 3 |
 | actor_critic-sp+biased-anneal/policy_selection | 299.9 | 11.0 | 3 |
@@ -206,21 +233,27 @@
 | actor_critic-sp+biased-select/adaptive_ensemble | 289.3 | 3.0 | 3 |
 | reinforce-sp+biased/policy_selection | 287.7 | 12.9 | 3 |
 | reinforce-sp+biased/learned_static_ensemble | 287.2 | 13.4 | 3 |
+| cmaes-sp+biased/evolved_static_ensemble | 287.1 | 15.3 | 5 |
 | reinforce-sp+biased/adaptive_ensemble | 287.1 | 13.5 | 3 |
 | reinforce-sp+biased/top_learned_sub_policy | 286.7 | 13.1 | 3 |
 | actor_critic-sp+biased-argmax/top_learned_sub_policy | 284.7 | 9.6 | 3 |
 | single_sub_policy_argmax | 283.7 | 50.7 | 12 |
 | actor_critic-sp+biased-select_argmax/adaptive_ensemble | 282.8 | 2.9 | 3 |
 | e3t_argmax | 281.8 | 8.4 | 5 |
+| actor_critic-sp+biased-static/policy_selection | 280.2 | 1.2 | 3 |
 | actor_critic-sp+biased-anneal0.5/top_learned_sub_policy | 279.1 | 0.0 | 3 |
 | actor_critic-sp+biased-memoryless/top_learned_sub_policy | 279.1 | 0.0 | 3 |
 | actor_critic-sp+biased-select_argmax/top_learned_sub_policy | 279.1 | 0.0 | 3 |
+| actor_critic-sp+biased-static/top_learned_sub_policy | 279.1 | 0.0 | 3 |
 | hsp_s36 | 278.9 | 21.0 | 5 |
 | actor_critic-sp+biased-anneal0.5/adaptive_ensemble | 275.2 | 0.8 | 3 |
+| actor_critic-sp+biased-static/learned_static_ensemble | 270.5 | 2.6 | 3 |
+| actor_critic-sp+biased-static/adaptive_ensemble | 270.5 | 2.6 | 3 |
 | single_sub_policy | 270.0 | 49.5 | 12 |
 | actor_critic-sp+biased-anneal/adaptive_ensemble | 269.5 | 3.4 | 3 |
 | e3t | 269.2 | 8.9 | 5 |
 | actor_critic-sp+biased-select_argmax/learned_static_ensemble | 268.1 | 2.2 | 3 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | 267.0 | 2.6 | 5 |
 | actor_critic-sp+biased-select/learned_static_ensemble | 266.8 | 1.0 | 3 |
 | actor_critic-sp+biased/learned_static_ensemble | 260.8 | 1.1 | 5 |
 | actor_critic-sp+biased-argmax/adaptive_ensemble | 257.3 | 2.1 | 3 |
@@ -245,6 +278,9 @@
 | actor_critic-sp+biased-select_argmax/adaptive_ensemble_argmax | 279.3 | 0.6 | 3 |
 | actor_critic-sp+biased-anneal/adaptive_ensemble_argmax | 278.9 | 2.3 | 3 |
 | actor_critic-sp+biased-select/learned_static_ensemble_argmax | 278.7 | 0.9 | 3 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | 278.3 | 2.2 | 5 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | 277.7 | 0.3 | 3 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | 277.7 | 0.3 | 3 |
 | actor_critic-sp+biased-anneal0.5/learned_static_ensemble_argmax | 277.2 | 2.0 | 3 |
 | static_ensemble_argmax | 276.9 | 0.0 | 1 |
 | cole_s75_argmax | 276.8 | 5.4 | 5 |
@@ -262,10 +298,12 @@
 | actor_critic-sp+biased-anneal/policy_selection_argmax | 268.0 | 6.0 | 3 |
 | actor_critic-sp+biased-select_argmax/policy_selection_argmax | 265.6 | 7.4 | 3 |
 | actor_critic-sp+biased-anneal0.5/policy_selection | 264.8 | 7.6 | 3 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | 263.9 | 4.9 | 5 |
 | actor_critic-sp+biased-select/top_learned_sub_policy | 263.7 | 13.5 | 3 |
 | mep_s36_argmax | 263.0 | 8.7 | 5 |
 | actor_critic-sp+biased-anneal/policy_selection | 262.0 | 4.8 | 3 |
 | actor_critic-sp+biased/adaptive_ensemble | 261.5 | 2.9 | 5 |
+| actor_critic-sp+biased-static/policy_selection_argmax | 261.3 | 2.4 | 3 |
 | actor_critic-sp+biased-select_argmax/policy_selection | 259.3 | 7.2 | 3 |
 | reinforce-sp+biased/policy_selection_argmax | 259.1 | 5.8 | 3 |
 | reinforce-sp+biased/adaptive_ensemble_argmax | 259.1 | 5.1 | 3 |
@@ -278,6 +316,7 @@
 | actor_critic-sp+biased-anneal/top_learned_sub_policy | 256.0 | 13.5 | 3 |
 | hsp_s36_argmax | 254.2 | 19.3 | 5 |
 | actor_critic-sp+biased-select/adaptive_ensemble | 253.4 | 2.8 | 3 |
+| cmaes-sp+biased/evolved_static_ensemble | 253.1 | 10.0 | 5 |
 | actor_critic-sp+biased-argmax/top_learned_sub_policy | 252.3 | 7.0 | 3 |
 | fcp_s36 | 252.2 | 8.7 | 5 |
 | actor_critic-sp+biased-argmax/policy_selection | 250.7 | 4.6 | 3 |
@@ -290,12 +329,17 @@
 | actor_critic-sp+biased-anneal0.5/top_learned_sub_policy | 248.2 | 0.0 | 3 |
 | actor_critic-sp+biased-memoryless/top_learned_sub_policy | 248.2 | 0.0 | 3 |
 | actor_critic-sp+biased-select_argmax/top_learned_sub_policy | 248.2 | 0.0 | 3 |
+| actor_critic-sp+biased-static/top_learned_sub_policy | 248.2 | 0.0 | 3 |
+| actor_critic-sp+biased-static/policy_selection | 248.2 | 0.6 | 3 |
 | actor_critic-sp+biased-anneal0.5/adaptive_ensemble | 247.3 | 1.6 | 3 |
 | mappo_argmax | 246.2 | 21.5 | 5 |
 | mappo | 245.4 | 19.2 | 5 |
 | single_sub_policy_argmax | 244.2 | 38.1 | 12 |
 | actor_critic-sp+biased-anneal/adaptive_ensemble | 241.0 | 2.9 | 3 |
 | actor_critic-sp+biased-select_argmax/learned_static_ensemble | 240.7 | 2.0 | 3 |
+| actor_critic-sp+biased-static/adaptive_ensemble | 239.9 | 0.8 | 3 |
+| actor_critic-sp+biased-static/learned_static_ensemble | 239.9 | 0.8 | 3 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | 239.7 | 1.2 | 5 |
 | single_sub_policy | 238.9 | 38.4 | 12 |
 | actor_critic-sp+biased-select/learned_static_ensemble | 237.2 | 1.5 | 3 |
 | actor_critic-sp+biased/learned_static_ensemble | 234.9 | 2.8 | 5 |
@@ -1229,6 +1273,228 @@
 | actor_critic-sp+biased-select_argmax/learned_static_ensemble_argmax | e3t_argmax | +27.4 | [+20.5, +33.9] | 20/20 |
 | actor_critic-sp+biased-select_argmax/learned_static_ensemble_argmax | best_baseline | +24.0 | [+9.6, +37.5] | 16/20 |
 | actor_critic-sp+biased-select_argmax/learned_static_ensemble_argmax | best_baseline_argmax | +17.6 | [+5.1, +29.0] | 15/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | actor_critic-sp+biased-static/learned_static_ensemble | +0.1 | [-0.0, +0.2] | 3/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | actor_critic-sp+biased-static/learned_static_ensemble_argmax | -34.6 | [-43.1, -25.4] | 0/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | actor_critic-sp+biased-static/top_learned_sub_policy | -14.1 | [-21.0, -7.0] | 4/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | static_ensemble | +9.3 | [+5.6, +13.4] | 18/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | static_ensemble_argmax | -34.6 | [-45.0, -23.2] | 0/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | single_sub_policy | +6.1 | [+3.7, +8.4] | 18/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | best_fixed_sub_policy | -27.1 | [-33.5, -21.7] | 0/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | oracle_best_sub_policy | -34.9 | [-39.9, -30.0] | 0/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | mappo | +3.4 | [-5.4, +11.8] | 13/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | traj_s36 | +18.0 | [+11.4, +24.5] | 19/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | hsp_s36 | -12.5 | [-19.1, -5.9] | 5/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | fcp_s36 | +3.5 | [-4.5, +11.1] | 13/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | mep_s36 | +5.5 | [-6.4, +15.9] | 14/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | cole_s75 | -4.0 | [-19.6, +10.4] | 11/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | e3t | -3.8 | [-11.3, +2.5] | 9/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | mappo_argmax | +8.3 | [-0.8, +16.3] | 16/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | traj_s36_argmax | +17.8 | [+10.7, +24.8] | 18/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | hsp_s36_argmax | -19.0 | [-24.0, -14.3] | 3/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | fcp_s36_argmax | +6.2 | [-3.7, +15.7] | 11/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | mep_s36_argmax | +2.7 | [-10.8, +15.0] | 11/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | cole_s75_argmax | -4.3 | [-21.3, +11.4] | 10/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | e3t_argmax | -9.1 | [-17.6, -1.6] | 7/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | best_baseline | -12.5 | [-19.1, -5.9] | 5/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | best_baseline_argmax | -19.0 | [-24.0, -14.3] | 3/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | actor_critic-sp+biased-static/learned_static_ensemble | +34.6 | [+25.5, +43.2] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | actor_critic-sp+biased-static/learned_static_ensemble_argmax | -0.0 | [-0.0, +0.0] | 0/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | actor_critic-sp+biased-static/top_learned_sub_policy | +20.4 | [+6.9, +33.8] | 14/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | static_ensemble | +43.8 | [+33.3, +53.9] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | static_ensemble_argmax | -0.0 | [-3.0, +2.9] | 9/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | single_sub_policy | +40.7 | [+31.9, +48.8] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | best_fixed_sub_policy | +7.4 | [-6.6, +19.6] | 14/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | oracle_best_sub_policy | -0.4 | [-11.5, +10.4] | 11/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | mappo | +38.0 | [+29.2, +46.2] | 18/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | traj_s36 | +52.5 | [+42.9, +61.5] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | hsp_s36 | +22.0 | [+7.5, +35.6] | 14/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | fcp_s36 | +38.1 | [+30.4, +46.5] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | mep_s36 | +40.0 | [+29.5, +51.3] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | cole_s75 | +30.5 | [+17.4, +44.5] | 18/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | e3t | +30.7 | [+22.3, +38.6] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | mappo_argmax | +42.8 | [+32.9, +52.1] | 19/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | traj_s36_argmax | +52.4 | [+44.2, +60.3] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | hsp_s36_argmax | +15.6 | [+2.9, +27.0] | 13/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | fcp_s36_argmax | +40.7 | [+32.5, +49.9] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | mep_s36_argmax | +37.3 | [+25.6, +49.9] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | cole_s75_argmax | +30.2 | [+16.1, +45.1] | 18/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | e3t_argmax | +25.4 | [+18.1, +32.3] | 19/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | best_baseline | +22.0 | [+7.5, +35.6] | 14/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | best_baseline_argmax | +15.6 | [+2.9, +27.0] | 13/20 |
+| actor_critic-sp+biased-static/policy_selection | actor_critic-sp+biased-static/learned_static_ensemble | +14.5 | [+8.3, +20.7] | 16/20 |
+| actor_critic-sp+biased-static/policy_selection | actor_critic-sp+biased-static/learned_static_ensemble_argmax | -20.1 | [-32.7, -7.2] | 6/20 |
+| actor_critic-sp+biased-static/policy_selection | actor_critic-sp+biased-static/top_learned_sub_policy | +0.3 | [-0.7, +1.6] | 8/20 |
+| actor_critic-sp+biased-static/policy_selection | static_ensemble | +23.7 | [+15.2, +31.2] | 18/20 |
+| actor_critic-sp+biased-static/policy_selection | static_ensemble_argmax | -20.1 | [-34.5, -5.1] | 5/20 |
+| actor_critic-sp+biased-static/policy_selection | single_sub_policy | +20.6 | [+13.8, +27.7] | 18/20 |
+| actor_critic-sp+biased-static/policy_selection | best_fixed_sub_policy | -12.6 | [-18.3, -7.2] | 3/20 |
+| actor_critic-sp+biased-static/policy_selection | oracle_best_sub_policy | -20.4 | [-25.8, -14.3] | 0/20 |
+| actor_critic-sp+biased-static/policy_selection | mappo | +17.9 | [+7.1, +28.8] | 16/20 |
+| actor_critic-sp+biased-static/policy_selection | traj_s36 | +32.5 | [+21.3, +42.5] | 18/20 |
+| actor_critic-sp+biased-static/policy_selection | hsp_s36 | +2.0 | [-1.0, +4.6] | 14/20 |
+| actor_critic-sp+biased-static/policy_selection | fcp_s36 | +18.0 | [+6.3, +30.1] | 15/20 |
+| actor_critic-sp+biased-static/policy_selection | mep_s36 | +20.0 | [+5.8, +34.0] | 13/20 |
+| actor_critic-sp+biased-static/policy_selection | cole_s75 | +10.5 | [-8.4, +29.3] | 10/20 |
+| actor_critic-sp+biased-static/policy_selection | e3t | +10.7 | [-2.4, +21.7] | 12/20 |
+| actor_critic-sp+biased-static/policy_selection | mappo_argmax | +22.8 | [+12.0, +33.1] | 18/20 |
+| actor_critic-sp+biased-static/policy_selection | traj_s36_argmax | +32.3 | [+20.2, +43.3] | 18/20 |
+| actor_critic-sp+biased-static/policy_selection | hsp_s36_argmax | -4.5 | [-8.4, -0.6] | 6/20 |
+| actor_critic-sp+biased-static/policy_selection | fcp_s36_argmax | +20.7 | [+6.8, +34.8] | 15/20 |
+| actor_critic-sp+biased-static/policy_selection | mep_s36_argmax | +17.2 | [+1.0, +33.1] | 13/20 |
+| actor_critic-sp+biased-static/policy_selection | cole_s75_argmax | +10.1 | [-10.3, +30.3] | 10/20 |
+| actor_critic-sp+biased-static/policy_selection | e3t_argmax | +5.4 | [-8.6, +17.5] | 12/20 |
+| actor_critic-sp+biased-static/policy_selection | best_baseline | +2.0 | [-1.0, +4.6] | 14/20 |
+| actor_critic-sp+biased-static/policy_selection | best_baseline_argmax | -4.5 | [-8.4, -0.6] | 6/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | actor_critic-sp+biased-static/learned_static_ensemble | +24.9 | [+19.9, +30.6] | 20/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | actor_critic-sp+biased-static/learned_static_ensemble_argmax | -9.8 | [-18.6, -0.4] | 5/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | actor_critic-sp+biased-static/top_learned_sub_policy | +10.7 | [+5.0, +15.9] | 18/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | static_ensemble | +34.1 | [+26.7, +41.6] | 20/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | static_ensemble_argmax | -9.8 | [-20.6, +2.0] | 6/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | single_sub_policy | +30.9 | [+26.1, +36.8] | 20/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | best_fixed_sub_policy | -2.3 | [-9.8, +4.6] | 10/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | oracle_best_sub_policy | -10.1 | [-16.0, -3.4] | 3/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | mappo | +28.3 | [+20.0, +36.4] | 19/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | traj_s36 | +42.8 | [+33.9, +51.3] | 20/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | hsp_s36 | +12.3 | [+5.5, +18.4] | 17/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | fcp_s36 | +28.3 | [+18.9, +38.4] | 17/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | mep_s36 | +30.3 | [+18.2, +42.3] | 18/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | cole_s75 | +20.8 | [+4.3, +37.4] | 15/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | e3t | +21.0 | [+10.9, +29.7] | 16/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | mappo_argmax | +33.1 | [+24.4, +41.2] | 19/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | traj_s36_argmax | +42.6 | [+33.2, +51.3] | 20/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | hsp_s36_argmax | +5.9 | [+0.6, +10.8] | 12/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | fcp_s36_argmax | +31.0 | [+19.7, +42.7] | 15/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | mep_s36_argmax | +27.6 | [+13.4, +41.6] | 16/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | cole_s75_argmax | +20.5 | [+2.6, +38.4] | 12/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | e3t_argmax | +15.7 | [+5.0, +25.0] | 14/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | best_baseline | +12.3 | [+5.5, +18.4] | 17/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | best_baseline_argmax | +5.9 | [+0.6, +10.8] | 12/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | static_ensemble | +9.2 | [+5.5, +13.3] | 18/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | static_ensemble_argmax | -34.6 | [-45.1, -23.2] | 0/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | single_sub_policy | +6.1 | [+3.7, +8.3] | 18/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | best_fixed_sub_policy | -27.2 | [-33.6, -21.7] | 0/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | oracle_best_sub_policy | -35.0 | [-39.9, -30.1] | 0/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | mappo | +3.4 | [-5.4, +11.8] | 13/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | traj_s36 | +17.9 | [+11.3, +24.5] | 19/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | hsp_s36 | -12.6 | [-19.2, -6.0] | 5/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | fcp_s36 | +3.4 | [-4.6, +10.9] | 13/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | mep_s36 | +5.4 | [-6.4, +15.7] | 14/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | cole_s75 | -4.1 | [-19.6, +10.3] | 11/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | e3t | -3.9 | [-11.3, +2.4] | 9/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | mappo_argmax | +8.2 | [-0.9, +16.2] | 16/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | traj_s36_argmax | +17.8 | [+10.6, +24.8] | 18/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | hsp_s36_argmax | -19.0 | [-24.1, -14.3] | 3/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | fcp_s36_argmax | +6.1 | [-3.7, +15.6] | 11/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | mep_s36_argmax | +2.7 | [-10.8, +14.9] | 11/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | cole_s75_argmax | -4.4 | [-21.3, +11.3] | 10/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | e3t_argmax | -9.2 | [-17.7, -1.7] | 7/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | best_baseline | -12.6 | [-19.2, -6.0] | 5/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble | best_baseline_argmax | -19.0 | [-24.1, -14.3] | 3/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | static_ensemble | +43.8 | [+33.3, +53.9] | 20/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | static_ensemble_argmax | -0.0 | [-3.0, +2.9] | 9/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | single_sub_policy | +40.7 | [+32.0, +48.8] | 20/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | best_fixed_sub_policy | +7.4 | [-6.6, +19.6] | 14/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | oracle_best_sub_policy | -0.3 | [-11.4, +10.5] | 11/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | mappo | +38.0 | [+29.2, +46.2] | 18/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | traj_s36 | +52.6 | [+42.9, +61.5] | 20/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | hsp_s36 | +22.0 | [+7.5, +35.6] | 14/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | fcp_s36 | +38.1 | [+30.5, +46.6] | 20/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | mep_s36 | +40.0 | [+29.6, +51.3] | 20/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | cole_s75 | +30.6 | [+17.5, +44.5] | 18/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | e3t | +30.7 | [+22.3, +38.6] | 20/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | mappo_argmax | +42.8 | [+33.0, +52.2] | 19/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | traj_s36_argmax | +52.4 | [+44.3, +60.3] | 20/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | hsp_s36_argmax | +15.6 | [+3.0, +27.0] | 13/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | fcp_s36_argmax | +40.8 | [+32.5, +49.9] | 20/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | mep_s36_argmax | +37.3 | [+25.6, +49.9] | 20/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | cole_s75_argmax | +30.2 | [+16.1, +45.1] | 18/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | e3t_argmax | +25.4 | [+18.1, +32.3] | 19/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | best_baseline | +22.0 | [+7.5, +35.6] | 14/20 |
+| actor_critic-sp+biased-static/learned_static_ensemble_argmax | best_baseline_argmax | +15.6 | [+3.0, +27.0] | 13/20 |
+| cmaes-sp+biased/evolved_static_ensemble | static_ensemble | +21.6 | [+13.6, +29.1] | 18/20 |
+| cmaes-sp+biased/evolved_static_ensemble | static_ensemble_argmax | -22.3 | [-34.1, -10.2] | 5/20 |
+| cmaes-sp+biased/evolved_static_ensemble | single_sub_policy | +18.4 | [+14.0, +22.7] | 19/20 |
+| cmaes-sp+biased/evolved_static_ensemble | best_fixed_sub_policy | -14.8 | [-21.7, -8.3] | 4/20 |
+| cmaes-sp+biased/evolved_static_ensemble | oracle_best_sub_policy | -22.6 | [-26.8, -18.5] | 0/20 |
+| cmaes-sp+biased/evolved_static_ensemble | mappo | +15.8 | [+7.2, +24.2] | 18/20 |
+| cmaes-sp+biased/evolved_static_ensemble | traj_s36 | +30.3 | [+20.0, +39.7] | 20/20 |
+| cmaes-sp+biased/evolved_static_ensemble | hsp_s36 | -0.2 | [-5.6, +4.5] | 9/20 |
+| cmaes-sp+biased/evolved_static_ensemble | fcp_s36 | +15.8 | [+7.4, +24.5] | 15/20 |
+| cmaes-sp+biased/evolved_static_ensemble | mep_s36 | +17.8 | [+7.1, +28.4] | 14/20 |
+| cmaes-sp+biased/evolved_static_ensemble | cole_s75 | +8.3 | [-7.2, +23.8] | 10/20 |
+| cmaes-sp+biased/evolved_static_ensemble | e3t | +8.5 | [-3.3, +18.2] | 12/20 |
+| cmaes-sp+biased/evolved_static_ensemble | mappo_argmax | +20.6 | [+11.8, +28.9] | 19/20 |
+| cmaes-sp+biased/evolved_static_ensemble | traj_s36_argmax | +30.1 | [+19.3, +39.8] | 18/20 |
+| cmaes-sp+biased/evolved_static_ensemble | hsp_s36_argmax | -6.6 | [-11.5, -1.9] | 5/20 |
+| cmaes-sp+biased/evolved_static_ensemble | fcp_s36_argmax | +18.5 | [+8.0, +29.2] | 15/20 |
+| cmaes-sp+biased/evolved_static_ensemble | mep_s36_argmax | +15.1 | [+2.2, +27.4] | 12/20 |
+| cmaes-sp+biased/evolved_static_ensemble | cole_s75_argmax | +8.0 | [-9.1, +24.8] | 10/20 |
+| cmaes-sp+biased/evolved_static_ensemble | e3t_argmax | +3.2 | [-8.9, +13.2] | 12/20 |
+| cmaes-sp+biased/evolved_static_ensemble | best_baseline | -0.2 | [-5.6, +4.5] | 9/20 |
+| cmaes-sp+biased/evolved_static_ensemble | best_baseline_argmax | -6.6 | [-11.5, -1.9] | 5/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | static_ensemble | +30.6 | [+22.3, +39.2] | 20/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | static_ensemble_argmax | -13.3 | [-23.0, -3.6] | 6/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | single_sub_policy | +27.4 | [+23.1, +32.0] | 20/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | best_fixed_sub_policy | -5.8 | [-15.4, +3.1] | 8/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | oracle_best_sub_policy | -13.6 | [-19.8, -7.9] | 1/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | mappo | +24.8 | [+17.6, +31.5] | 19/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | traj_s36 | +39.3 | [+29.7, +48.8] | 20/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | hsp_s36 | +8.8 | [+0.2, +16.5] | 15/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | fcp_s36 | +24.8 | [+18.1, +32.2] | 18/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | mep_s36 | +26.8 | [+17.6, +35.9] | 18/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | cole_s75 | +17.3 | [+3.8, +31.2] | 15/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | e3t | +17.5 | [+7.1, +26.5] | 16/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | mappo_argmax | +29.6 | [+21.7, +36.8] | 19/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | traj_s36_argmax | +39.2 | [+29.2, +48.3] | 20/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | hsp_s36_argmax | +2.4 | [-4.9, +9.4] | 10/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | fcp_s36_argmax | +27.5 | [+19.1, +36.4] | 15/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | mep_s36_argmax | +24.1 | [+13.2, +34.9] | 16/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | cole_s75_argmax | +17.0 | [+2.1, +32.1] | 14/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | e3t_argmax | +12.2 | [+1.9, +20.7] | 12/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | best_baseline | +8.8 | [+0.2, +16.5] | 15/20 |
+| cmaes-sp+biased/evolved_static_ensemble_argmax | best_baseline_argmax | +2.4 | [-4.9, +9.4] | 10/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | static_ensemble | +11.5 | [+7.4, +15.5] | 18/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | static_ensemble_argmax | -32.3 | [-44.0, -19.3] | 3/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | single_sub_policy | +8.4 | [+4.0, +12.5] | 16/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | best_fixed_sub_policy | -24.9 | [-29.8, -20.7] | 0/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | oracle_best_sub_policy | -32.6 | [-38.2, -27.2] | 0/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | mappo | +5.7 | [-5.2, +15.9] | 14/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | traj_s36 | +20.2 | [+13.6, +26.3] | 19/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | hsp_s36 | -10.3 | [-15.2, -5.0] | 3/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | fcp_s36 | +5.8 | [-4.6, +15.6] | 12/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | mep_s36 | +7.7 | [-6.2, +20.2] | 14/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | cole_s75 | -1.8 | [-19.4, +14.8] | 10/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | e3t | -1.6 | [-10.2, +5.9] | 10/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | mappo_argmax | +10.5 | [-0.5, +20.3] | 14/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | traj_s36_argmax | +20.1 | [+12.3, +27.2] | 17/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | hsp_s36_argmax | -16.7 | [-20.4, -13.2] | 1/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | fcp_s36_argmax | +8.4 | [-3.8, +20.3] | 11/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | mep_s36_argmax | +5.0 | [-10.6, +19.2] | 11/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | cole_s75_argmax | -2.1 | [-21.1, +15.7] | 10/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | e3t_argmax | -6.9 | [-16.6, +1.8] | 9/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | best_baseline | -10.3 | [-15.2, -5.0] | 3/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble | best_baseline_argmax | -16.7 | [-20.4, -13.2] | 1/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | static_ensemble | +48.0 | [+40.1, +55.8] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | static_ensemble_argmax | +4.2 | [-1.6, +10.4] | 8/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | single_sub_policy | +44.9 | [+39.0, +50.0] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | best_fixed_sub_policy | +11.6 | [+0.7, +21.1] | 16/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | oracle_best_sub_policy | +3.8 | [-4.4, +11.5] | 13/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | mappo | +42.2 | [+35.0, +48.6] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | traj_s36 | +56.7 | [+48.5, +64.7] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | hsp_s36 | +26.2 | [+15.0, +36.7] | 19/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | fcp_s36 | +42.2 | [+35.5, +49.3] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | mep_s36 | +44.2 | [+34.0, +53.9] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | cole_s75 | +34.7 | [+21.3, +48.1] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | e3t | +34.9 | [+27.5, +41.8] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | mappo_argmax | +47.0 | [+38.8, +54.2] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | traj_s36_argmax | +56.6 | [+49.4, +63.7] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | hsp_s36_argmax | +19.8 | [+10.5, +28.2] | 18/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | fcp_s36_argmax | +44.9 | [+37.0, +53.1] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | mep_s36_argmax | +41.5 | [+29.8, +52.8] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | cole_s75_argmax | +34.4 | [+19.9, +48.9] | 19/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | e3t_argmax | +29.6 | [+22.6, +35.5] | 20/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | best_baseline | +26.2 | [+15.0, +36.7] | 19/20 |
+| cmaes-sp+biased-argmax/evolved_static_ensemble_argmax | best_baseline_argmax | +19.8 | [+10.5, +28.2] | 18/20 |
 | reinforce-sp+biased/adaptive_ensemble | reinforce-sp+biased/learned_static_ensemble | +0.1 | [-0.1, +0.2] | 5/20 |
 | reinforce-sp+biased/adaptive_ensemble | reinforce-sp+biased/learned_static_ensemble_argmax | -5.4 | [-10.2, -0.6] | 5/20 |
 | reinforce-sp+biased/adaptive_ensemble | reinforce-sp+biased/top_learned_sub_policy | -0.5 | [-2.0, +0.9] | 8/20 |
@@ -1375,5 +1641,9 @@
 | actor_critic-sp+biased-memoryless/adaptive_ensemble | +7.5 | [+4.5, +10.8] | 19/20 |
 | actor_critic-sp+biased-memoryless/adaptive_ensemble_argmax | +1.2 | [-1.2, +3.5] | 11/20 |
 | actor_critic-sp+biased-memoryless/policy_selection | +5.5 | [+2.5, +8.7] | 17/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble | +19.3 | [+16.2, +22.4] | 20/20 |
+| actor_critic-sp+biased-static/adaptive_ensemble_argmax | +5.7 | [+2.9, +8.4] | 14/20 |
+| actor_critic-sp+biased-static/policy_selection | +14.9 | [+8.2, +21.4] | 18/20 |
+| actor_critic-sp+biased-static/policy_selection_argmax | +10.0 | [+5.2, +15.2] | 15/20 |
 
 Saved to /cmlscratch/kpowell1/adhoc_teamwork/runs/random0_medium/s2-mix/analysis
