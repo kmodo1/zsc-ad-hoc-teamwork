@@ -1,5 +1,8 @@
+# What the package needs outside of real Overcooked (for that, see docs/USER_GUIDE.md).
+# Usage: pip install -r adhoc_teamwork/requirements.txt
 torch>=2.0
 numpy>=1.22
 matplotlib>=3.5
-pyyaml>=6.0
-pytest>=7.0
+cma>=3.2          # learned fixed weights (scripts/evolve_static_weights.py)
+pillow>=9.1       # only the demo video (scripts/render_demo_video.py)
+pytest>=7.0       # tests

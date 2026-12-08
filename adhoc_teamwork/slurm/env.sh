@@ -1,8 +1,14 @@
 #!/bin/bash
-# Environment for running this package on the UMIACS cluster. Sourced by
-# run.sbatch. Submit jobs from the repository root.
+# Environment for running this package on the UMIACS cluster. Sourced by run.sbatch.
 #
-# Override any of these in your shell before calling sbatch.
+# Usage, from the repository root:
+#   source adhoc_teamwork/slurm/env.sh    # for interactive use; jobs do this themselves
+#
+# Override any of these variables in your shell first, or in $ADHOC_SCRATCH/local.env:
+#   ADHOC_REPO        repository root to run from (default: the current directory)
+#   ADHOC_SCRATCH     where checkpoints, results and logs go
+#   ZSC_POLICY_POOL   ZSC-Eval policy pool
+#   ZSC_RESULTS_DIR   where ZSC-Eval's own trainers write their runs
 
 export ADHOC_REPO="${ADHOC_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
 if [ ! -d "$ADHOC_REPO/adhoc_teamwork" ]; then

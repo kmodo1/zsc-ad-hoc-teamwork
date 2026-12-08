@@ -21,13 +21,14 @@ import re
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 REPO = "Leoxxxxh/ZSC-Eval-policy_pool"
 USER_AGENT = {"User-Agent": "adhoc-teamwork-pool-downloader"}
 
 
 def list_files(layout: str) -> List[Dict]:
+    """Every file of a layout, as the hub's API describes it (one page at a time)."""
     url = f"https://huggingface.co/api/models/{REPO}/tree/main/{layout}?recursive=1"
     files: List[Dict] = []
     while url:
@@ -39,6 +40,7 @@ def list_files(layout: str) -> List[Dict]:
 
 
 def sha256(path: str) -> str:
+    """A file's hash, read in blocks."""
     digest = hashlib.sha256()
     with open(path, "rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):
@@ -50,14 +52,21 @@ def fetch(item: Dict, root: str, retries: int = 3) -> str:
     """Returns "skipped" or "downloaded". Raises if the file cannot be verified."""
     path = os.path.join(root, item["path"])
     expected = item["lfs"]["oid"] if "lfs" in item else None
-    if os.path.exists(path) and os.path.getsize(path) == item["size"] and (expected is None or sha256(path) == expected):
+    if (
+        os.path.exists(path)
+        and os.path.getsize(path) == item["size"]
+        and (expected is None or sha256(path) == expected)
+    ):
         return "skipped"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     url = f"https://huggingface.co/{REPO}/resolve/main/{item['path']}"
     tmp = f"{path}.tmp{os.getpid()}"
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=USER_AGENT), timeout=120) as response, open(tmp, "wb") as out:
+            with (
+                urllib.request.urlopen(urllib.request.Request(url, headers=USER_AGENT), timeout=120) as response,
+                open(tmp, "wb") as out,
+            ):
                 while True:
                     block = response.read(1 << 20)
                     if not block:
@@ -78,19 +87,31 @@ def fetch(item: Dict, root: str, retries: int = 3) -> str:
     raise RuntimeError("unreachable")
 
 
-def main():
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
+    """Command-line arguments (``argv`` defaults to ``sys.argv``)."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--layout", required=True)
     parser.add_argument("--out", required=True, help="pool root; files go in <out>/<layout>/...")
     parser.add_argument("--workers", type=int, default=8)
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main(argv: Optional[List[str]] = None) -> None:
+    """Fetch and verify every checkpoint of one layout."""
+    args = parse_args(argv)
 
     files = list_files(args.layout)
     checkpoints = [f for f in files if f["path"].endswith(".pt")]
-    print(f"{args.layout}: {len(files)} files listed, fetching {len(checkpoints)} checkpoints ({sum(f['size'] for f in checkpoints) / 1e9:.2f} GB)", flush=True)
+    print(
+        f"{args.layout}: {len(files)} files listed, fetching {len(checkpoints)} checkpoints ({sum(f['size'] for f in checkpoints) / 1e9:.2f} GB)",
+        flush=True,
+    )
     with ThreadPoolExecutor(args.workers) as pool:
         results = list(pool.map(lambda f: fetch(f, args.out), checkpoints))
-    print(f"downloaded {results.count('downloaded')}, already present {results.count('skipped')}; all verified", flush=True)
+    print(
+        f"downloaded {results.count('downloaded')}, already present {results.count('skipped')}; all verified",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

@@ -6,6 +6,11 @@ lets independently-trained policies settle into different, internally
 consistent conventions (e.g. always being the "onion runner"), which is
 exactly the behavior the cross-play matrix in ``crossplay/`` is meant to
 surface.
+
+Usage:
+    policy = ActorCritic(obs_dim, num_actions)
+    state = policy.initial_state(batch_size)
+    action, log_prob, value, state = policy.act(obs, state)
 """
 
 from __future__ import annotations
@@ -18,6 +23,8 @@ from torch.distributions import Categorical
 
 
 class ActorCritic(nn.Module):
+    """A GRU with an action head and a value head."""
+
     def __init__(self, obs_dim: int, num_actions: int, hidden_size: int = 64):
         super().__init__()
         self.obs_dim = obs_dim
@@ -30,6 +37,7 @@ class ActorCritic(nn.Module):
         self.critic_head = nn.Linear(hidden_size, 1)
 
     def initial_state(self, batch_size: int = 1, device=None) -> torch.Tensor:
+        """Recurrent state at the start of an episode, (B, hidden_size)."""
         return torch.zeros(batch_size, self.hidden_size, device=device)
 
     def forward(self, obs: torch.Tensor, rnn_state: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:

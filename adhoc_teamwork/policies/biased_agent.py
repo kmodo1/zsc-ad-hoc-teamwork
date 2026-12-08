@@ -8,6 +8,11 @@ its partner does, so pairing two agents with the *same* bias (e.g. two
 ``"onion_runner"``s) produces poor team return even though both are
 individually competent -- the same convention-mismatch failure mode that
 motivates the whole project.
+
+Usage (gridworld only):
+    partner = ScriptedBiasedAgent("onion_runner", noise=0.1)
+    partner.reset()
+    action = partner.act(obs)
 """
 
 from __future__ import annotations
@@ -18,12 +23,15 @@ from adhoc_teamwork.envs.gridworld_overcooked import (
     DELIVERY,
     DISH_DISPENSER,
     DOWN,
+    HELD_INDEX,
     INTERACT,
     LEFT,
     NUM_ACTIONS,
     ONION_DISPENSER,
     POT,
+    POT_CAPACITY,
     RIGHT,
+    STAY,
     UP,
 )
 from adhoc_teamwork.policies.agent_api import Agent
@@ -39,7 +47,8 @@ _ADJACENCY = {
 ROLES = ("onion_runner", "pot_tender", "random_noise")
 
 
-def _decode_obs(obs: np.ndarray):
+def _decode_obs(obs: np.ndarray) -> dict:
+    """The parts of an observation the scripts use (see gridworld_overcooked.OBS_DIM)."""
     return {
         "pos": (obs[0], obs[1]),
         "direction": int(np.argmax(obs[2:6])),
@@ -71,12 +80,11 @@ def _move_towards(pos_xy, target_cell) -> int:
         return DOWN if ty > y else UP
     if x != tx:
         return RIGHT if tx > x else LEFT
-    from adhoc_teamwork.envs.gridworld_overcooked import STAY
-
     return STAY
 
 
 def _navigate_and_interact(pos_xy, direction, target_tile) -> int:
+    """Walk to ``target_tile``, turn to face it, then use it."""
     target_cell, target_dir = _ADJACENCY[target_tile]
     # pos is normalized in the obs; the scripted agent needs real grid coords,
     # so callers pass already-denormalized integer coordinates.
@@ -102,49 +110,47 @@ class ScriptedBiasedAgent(Agent):
         self._h = grid_height
 
     def reset(self, batch_size: int = 1) -> None:
-        pass
+        """Nothing to reset: the scripts are stateless."""
 
     def _scripted_action(self, obs: np.ndarray) -> int:
-        s = _decode_obs(obs)
-        x = int(round(s["pos"][0] * (self._w - 1)))
-        y = int(round(s["pos"][1] * (self._h - 1)))
-
+        """What the role does in this state, before any noise."""
         if self.role == "random_noise":
             return int(np.random.randint(NUM_ACTIONS))
+        s = _decode_obs(obs)
+        # Positions are normalized in the observation; the scripts need grid coordinates.
+        pos = (int(round(s["pos"][0] * (self._w - 1))), int(round(s["pos"][1] * (self._h - 1))))
+        return self._onion_runner(s, pos) if self.role == "onion_runner" else self._pot_tender(s, pos)
 
-        if self.role == "onion_runner":
-            pot_raw_onions = int(round(s["pot_onions"] * 3))
-            pot_accepting = (not s["pot_ready"]) and s["pot_cooking"] == 0 and pot_raw_onions < 3
-            if s["held"] == 1:  # holding an onion
-                if pot_accepting:
-                    return _navigate_and_interact((x, y), s["direction"], POT)
-                return _move_towards((x, y), _ONION_RUNNER_IDLE_CELL)  # pot full/cooking: wait, don't block it
-            if s["held"] == 0:  # empty-handed
-                if pot_accepting:
-                    return _navigate_and_interact((x, y), s["direction"], ONION_DISPENSER)
-                return _move_towards((x, y), _ONION_RUNNER_IDLE_CELL)
-            return _move_towards((x, y), _ONION_RUNNER_IDLE_CELL)  # holding dish/soup: not this role's job
+    @staticmethod
+    def _onion_runner(s: dict, pos) -> int:
+        """Fills the pot with onions, and otherwise waits where it blocks nobody."""
+        raw_onions = int(round(s["pot_onions"] * POT_CAPACITY))
+        pot_accepting = (not s["pot_ready"]) and s["pot_cooking"] == 0 and raw_onions < POT_CAPACITY
+        if pot_accepting and s["held"] == HELD_INDEX["onion"]:
+            return _navigate_and_interact(pos, s["direction"], POT)
+        if pot_accepting and s["held"] == HELD_INDEX[None]:
+            return _navigate_and_interact(pos, s["direction"], ONION_DISPENSER)
+        return _move_towards(pos, _ONION_RUNNER_IDLE_CELL)  # pot busy, or holding something that is not its job
 
-        if self.role == "pot_tender":
-            if s["held"] == 3:  # soup
-                return _navigate_and_interact((x, y), s["direction"], DELIVERY)
-            if s["held"] == 2:  # dish
-                if s["pot_ready"]:
-                    return _navigate_and_interact((x, y), s["direction"], POT)
-                return _move_towards((x, y), _POT_TENDER_IDLE_CELL)
-            # held == 0 (none)
-            if s["pot_ready"]:
-                return _navigate_and_interact((x, y), s["direction"], DISH_DISPENSER)
-            return _move_towards((x, y), _POT_TENDER_IDLE_CELL)
-
-        raise RuntimeError(f"unknown role {self.role}")
+    @staticmethod
+    def _pot_tender(s: dict, pos) -> int:
+        """Plates and serves finished soup, and otherwise waits where it blocks nobody."""
+        if s["held"] == HELD_INDEX["soup"]:
+            return _navigate_and_interact(pos, s["direction"], DELIVERY)
+        if s["pot_ready"]:
+            return _navigate_and_interact(
+                pos, s["direction"], POT if s["held"] == HELD_INDEX["dish"] else DISH_DISPENSER
+            )
+        return _move_towards(pos, _POT_TENDER_IDLE_CELL)
 
     def act(self, obs: np.ndarray, deterministic: bool = False, available_actions=None) -> int:
+        """The scripted action, or with probability ``noise`` a random one."""
         if not deterministic and np.random.rand() < self.noise:
             return int(np.random.randint(NUM_ACTIONS))
         return self._scripted_action(obs)
 
     def action_probs(self, obs: np.ndarray, available_actions=None) -> np.ndarray:
+        """The distribution that :meth:`act` samples from."""
         probs = np.full(NUM_ACTIONS, self.noise / NUM_ACTIONS, dtype=np.float32)
         probs[self._scripted_action(obs)] += 1.0 - self.noise
         return probs

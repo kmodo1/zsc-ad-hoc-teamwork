@@ -12,6 +12,12 @@ within an episode, which is what lets the downstream weighting network
 (``ensemble/weighting_network.py``) re-weight the policy ensemble as play
 continues (also required by the proposal: "these weights will change as
 play with the partner continues over time").
+
+Usage:
+    encoder = TrajectoryEncoder(obs_dim, num_actions)
+    state, prev_action = encoder.initial_state(n), encoder.initial_partner_action(n)
+    embedding, state = encoder.step(ego_obs, prev_action, state)  # every timestep
+    prev_action = encoder.action_to_onehot(partner_actions)       # for the next one
 """
 
 from __future__ import annotations
@@ -25,7 +31,17 @@ import torch.nn.functional as F
 
 
 class TrajectoryEncoder(nn.Module):
-    def __init__(self, obs_dim: int, num_actions: int, hidden_size: int = 32, embed_dim: int = 16, use_partner_actions: bool = True, use_memory: bool = True):
+    """Embeds the partner's behavior so far, one timestep at a time."""
+
+    def __init__(
+        self,
+        obs_dim: int,
+        num_actions: int,
+        hidden_size: int = 32,
+        embed_dim: int = 16,
+        use_partner_actions: bool = True,
+        use_memory: bool = True,
+    ):
         """The two flags exist for ablations, testing whether a benefit really
         comes from observing the partner over time. Without either, the output
         can only depend on the current state: any gain left is state-based
@@ -47,9 +63,11 @@ class TrajectoryEncoder(nn.Module):
         self.output_head = nn.Sequential(nn.Linear(hidden_size, embed_dim), nn.Tanh())
 
     def initial_state(self, batch_size: int = 1, device=None) -> torch.Tensor:
+        """Memory before anything was observed, (B, hidden_size)."""
         return torch.zeros(batch_size, self.hidden_size, device=device)
 
     def initial_partner_action(self, batch_size: int = 1, device=None) -> torch.Tensor:
+        """All zeros, since the partner has not acted yet, (B, num_actions)."""
         return torch.zeros(batch_size, self.num_actions, device=device)
 
     def step(

@@ -14,7 +14,9 @@
 #SBATCH --open-mode=append
 #SBATCH --output=/cmlscratch/%u/adhoc_teamwork/logs/%x-%j.out
 
-# Runs the command given as arguments on a compute node. From the repo root:
+# Runs the command given as arguments on a compute node, in the environment of env.sh.
+#
+# Usage, from the repository root:
 #   sbatch -J my-job adhoc_teamwork/slurm/run.sbatch python -m adhoc_teamwork.scripts.foo --bar
 #
 # Scavenger jobs get preempted and requeued, which restarts this script, so

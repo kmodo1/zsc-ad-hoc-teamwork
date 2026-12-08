@@ -2,6 +2,11 @@
 the proposal: "we will evaluate each policy with different training
 partners to create a cross-play compatibility matrix. This will show which
 policies work best with which types of partners".
+
+Usage (see scripts/build_crossplay_matrix.py for the command line):
+    result = build_crossplay_matrix(env, pool, n_episodes=20)
+    result["matrix"][i, j]                  # member i in slot 0 with member j in slot 1
+    self_play_vs_cross_play_gap(result)     # {"self_play_mean", "cross_play_mean", "gap"}
 """
 
 from __future__ import annotations

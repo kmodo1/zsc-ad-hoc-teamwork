@@ -13,6 +13,12 @@ Uncertainty comes from two places, handled separately:
 Each difference also gets a p-value from an exact sign-flip test over the same
 distinct partners. A table makes many comparisons at once, so ``holm_adjust``
 corrects a table's p-values for that (Holm, 1979).
+
+Usage:
+    scores = family_partner_scores([table])     # {family: {partner: [score per seed]}}
+    ours, theirs = mean_over_members(scores["ours"]), mean_over_members(scores["fcp_s36"])
+    difference = paired_bootstrap_difference(ours, theirs, partners)
+    difference["mean_difference"], difference["ci95_low"], difference["p_value"]
 """
 
 from __future__ import annotations
@@ -35,6 +41,7 @@ BASELINE_FAMILIES = ("mappo", "traj_s36", "hsp_s36", "fcp_s36", "mep_s36", "cole
 
 
 def method_family(method: str) -> str:
+    """The family a method belongs to: all seeds of one algorithm, or itself."""
     for pattern, family in _FAMILY_RULES:
         if pattern.match(method):
             return family if family is not None else method.rsplit("_", 1)[0]
@@ -122,7 +129,9 @@ def holm_adjust(p_values: Dict[str, float]) -> Dict[str, float]:
     return adjusted
 
 
-def paired_bootstrap_difference(a: Dict[str, float], b: Dict[str, float], partners: Sequence[str], n_boot: int = 10000, seed: int = 0) -> Dict[str, float]:
+def paired_bootstrap_difference(
+    a: Dict[str, float], b: Dict[str, float], partners: Sequence[str], n_boot: int = 10000, seed: int = 0
+) -> Dict[str, float]:
     """Mean of a - b over partners, with a percentile bootstrap CI and a
     sign-flip p-value. Both resample distinct agents rather than checkpoints,
     which are not independent and would make the interval too narrow.
@@ -147,6 +156,7 @@ def paired_bootstrap_difference(a: Dict[str, float], b: Dict[str, float], partne
 
 
 def mean_over_members(scores: Dict[str, List[float]]) -> Dict[str, float]:
+    """{partner: mean over a family's members}."""
     return {p: float(np.mean(v)) for p, v in scores.items()}
 
 
@@ -176,7 +186,9 @@ def population_steps(scores: Dict[str, Dict[str, List[float]]], partners: Sequen
     return steps
 
 
-def uniform_vs_baselines(scores: Dict[str, Dict[str, List[float]]], partners: Sequence[str]) -> Dict[str, Dict[str, Dict[str, float]]]:
+def uniform_vs_baselines(
+    scores: Dict[str, Dict[str, List[float]]], partners: Sequence[str]
+) -> Dict[str, Dict[str, Dict[str, float]]]:
     """The uniform ensemble minus each baseline, like for like: sampled against
     sampled, argmax against argmax. Needs no trained network.
     """
@@ -186,7 +198,9 @@ def uniform_vs_baselines(scores: Dict[str, Dict[str, List[float]]], partners: Se
             continue
         ours = mean_over_members(scores[ensemble])
         result[ensemble] = {
-            f"{family}{suffix}": paired_bootstrap_difference(ours, mean_over_members(scores[f"{family}{suffix}"]), partners)
+            f"{family}{suffix}": paired_bootstrap_difference(
+                ours, mean_over_members(scores[f"{family}{suffix}"]), partners
+            )
             for family in BASELINE_FAMILIES
             if f"{family}{suffix}" in scores and all(p in scores[f"{family}{suffix}"] for p in partners)
         }

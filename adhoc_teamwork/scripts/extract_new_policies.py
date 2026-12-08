@@ -17,7 +17,7 @@ import glob
 import os
 import re
 import shutil
-from typing import Dict, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from adhoc_teamwork.experiment import new_policy_root
 from adhoc_teamwork.population.zsceval_pool import biased_counterpart_paths
@@ -28,7 +28,9 @@ FINISHED_FRACTION = 0.99
 
 
 def results_dir() -> str:
-    return os.environ.get("ZSC_RESULTS_DIR", os.path.expanduser("~/ZSC/results"))
+    """Where ZSC-Eval's trainers wrote the runs; the default matches ``slurm/env.sh``."""
+    default = os.path.join(os.environ.get("ADHOC_SCRATCH", os.path.expanduser("~/adhoc_teamwork")), "zsc_results")
+    return os.environ.get("ZSC_RESULTS_DIR", default)
 
 
 def latest_checkpoint(pattern: str) -> Optional[Tuple[int, str]]:
@@ -55,23 +57,43 @@ def collect(sources: Dict[str, str], out_dir: str) -> int:
     return ready
 
 
-def main():
+def hsp_sources(layout: str, runs: str) -> Dict[str, str]:
+    """{file name in the pool: pattern of its checkpoints} for both agents of every HSP pair."""
+    pairs = {}
+    for name in biased_counterpart_paths(layout, 10):
+        exp = int(re.match(r"hsp(\d+)_", name).group(1))
+        for agent, tag in ((0, "w0"), (1, "w1")):  # slot 0 always carries the biased reward
+            pattern = os.path.join(
+                runs, "mappo", f"hsp-new-r1-{exp}", "run*", "models", f"actor_agent{agent}_periodic_*.pt"
+            )
+            pairs[f"hsp{exp}_final_{tag}_actor.pt"] = pattern
+    return pairs
+
+
+def traj_sources(runs: str) -> Dict[str, str]:
+    """The same for every TrajeDi member."""
+    models = os.path.join(runs, "traj", "traj-new-S1-s10", "run*", "models")
+    return {f"traj{m}_final_actor.pt": os.path.join(models, f"traj{m}", "actor_periodic_*.pt") for m in range(1, 11)}
+
+
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
+    """Command-line arguments (``argv`` defaults to ``sys.argv``)."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--layout", required=True)
-    args = parser.parse_args()
+    return parser.parse_args(argv)
 
+
+def main(argv: Optional[List[str]] = None) -> None:
+    """Collect one layout's finished HSP pairs and TrajeDi members."""
+    args = parse_args(argv)
     runs = os.path.join(results_dir(), "Overcooked", args.layout)
     out = os.path.join(new_policy_root(), args.layout)
-
-    exps = [int(re.match(r"hsp(\d+)_", name).group(1)) for name in biased_counterpart_paths(args.layout, 10)]
-    pairs = {}
-    for exp in exps:
-        for agent, tag in ((0, "w0"), (1, "w1")):  # slot 0 always carries the biased reward
-            pairs[f"hsp{exp}_final_{tag}_actor.pt"] = os.path.join(runs, "mappo", f"hsp-new-r1-{exp}", "run*", "models", f"actor_agent{agent}_periodic_*.pt")
-    print(f"{args.layout}: {collect(pairs, os.path.join(out, 'hsp'))}/{len(pairs)} HSP checkpoints ready")
-
-    members = {f"traj{m}_final_actor.pt": os.path.join(runs, "traj", "traj-new-S1-s10", "run*", "models", f"traj{m}", "actor_periodic_*.pt") for m in range(1, 11)}
-    print(f"{args.layout}: {collect(members, os.path.join(out, 'traj'))}/{len(members)} TrajeDi checkpoints ready")
+    for label, folder, sources in (
+        ("HSP", "hsp", hsp_sources(args.layout, runs)),
+        ("TrajeDi", "traj", traj_sources(runs)),
+    ):
+        ready = collect(sources, os.path.join(out, folder))
+        print(f"{args.layout}: {ready}/{len(sources)} {label} checkpoints ready")
 
 
 if __name__ == "__main__":

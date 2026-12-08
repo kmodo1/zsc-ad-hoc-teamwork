@@ -24,6 +24,12 @@ Agents occupy one of the six interior floor cells, face one of four
 directions, and may hold at most one item (``None``, ``"onion"``,
 ``"dish"``, or ``"soup"``). Interacting while facing a dispenser / pot /
 delivery tile performs the corresponding Overcooked-style action.
+
+Usage:
+    env = OvercookedGridworld(horizon=150)
+    obs = env.reset(seed=0)
+    result = env.step([UP, INTERACT])
+    print(env.render())
 """
 
 from __future__ import annotations
@@ -78,6 +84,7 @@ OBS_DIM = 2 + 4 + 4 + 2 + 4 + 4 + 1 + 1 + 1 + 1
 
 
 def _is_wall(pos: Tuple[int, int]) -> bool:
+    """Whether agents cannot stand on ``pos`` (walls and all special tiles)."""
     x, y = pos
     if pos in SPECIAL_TILES:
         return True
@@ -102,6 +109,7 @@ class OvercookedGridworld(TwoAgentEnv):
     # Core API
     # ------------------------------------------------------------------
     def reset(self, seed: Optional[int] = None) -> np.ndarray:
+        """Start an episode with both agents in opposite corners and an empty pot."""
         if seed is not None:
             self._rng = np.random.default_rng(seed)
         self.t = 0
@@ -115,6 +123,7 @@ class OvercookedGridworld(TwoAgentEnv):
         return self._all_obs()
 
     def step(self, actions: List[int]) -> StepResult:
+        """Move both agents, resolve their interactions, then cook for one step."""
         assert len(actions) == self.num_agents
         self.t += 1
         reward = STEP_PENALTY * 2  # shared team reward, split evenly below
@@ -162,11 +171,13 @@ class OvercookedGridworld(TwoAgentEnv):
     # Helpers
     # ------------------------------------------------------------------
     def _facing_tile(self, i: int) -> Tuple[int, int]:
+        """The tile agent ``i`` is looking at."""
         dx, dy = _MOVE_DELTA[self.directions[i]]
         x, y = self.positions[i]
         return (x + dx, y + dy)
 
     def _do_interact(self, i: int) -> float:
+        """Agent ``i`` uses the tile it faces. Returns the reward it earns."""
         tile = self._facing_tile(i)
         reward = 0.0
         if tile == ONION_DISPENSER and self.held[i] is None:
@@ -174,7 +185,12 @@ class OvercookedGridworld(TwoAgentEnv):
         elif tile == DISH_DISPENSER and self.held[i] is None:
             self.held[i] = "dish"
         elif tile == POT:
-            if self.held[i] == "onion" and self.pot_onions < POT_CAPACITY and self.pot_cooking_timer is None and not self.pot_ready:
+            if (
+                self.held[i] == "onion"
+                and self.pot_onions < POT_CAPACITY
+                and self.pot_cooking_timer is None
+                and not self.pot_ready
+            ):
                 self.pot_onions += 1
                 self.held[i] = None
                 if self.pot_onions == POT_CAPACITY:
@@ -194,6 +210,7 @@ class OvercookedGridworld(TwoAgentEnv):
         return reward
 
     def _agent_obs(self, i: int) -> np.ndarray:
+        """Agent ``i``'s egocentric observation; see OBS_DIM for its layout."""
         other = 1 - i
         obs = np.zeros(OBS_DIM, dtype=np.float32)
         idx = 0
@@ -223,12 +240,13 @@ class OvercookedGridworld(TwoAgentEnv):
         return obs
 
     def _all_obs(self) -> np.ndarray:
+        """Both agents' observations, (2, OBS_DIM)."""
         return np.stack([self._agent_obs(0), self._agent_obs(1)], axis=0)
 
     def render(self) -> str:
         """Simple ASCII rendering, mainly useful for debugging / demos."""
         grid = [["." for _ in range(WIDTH)] for _ in range(HEIGHT)]
-        for (x, y) in [(xx, yy) for xx in range(WIDTH) for yy in range(HEIGHT) if _is_wall((xx, yy))]:
+        for x, y in [(xx, yy) for xx in range(WIDTH) for yy in range(HEIGHT) if _is_wall((xx, yy))]:
             grid[y][x] = "X"
         gx, gy = ONION_DISPENSER
         grid[gy][gx] = "O"

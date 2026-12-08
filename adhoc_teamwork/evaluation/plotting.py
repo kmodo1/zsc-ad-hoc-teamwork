@@ -1,6 +1,10 @@
 """Plotting helpers (Section 7 deliverable: "plots showing performance and
 policy-weight changes"). Kept dependency-light (matplotlib only) so these
 run anywhere pytest does.
+
+Usage:
+    plot_method_comparison({"self_play": [0, 20], "ours": [40, 60]}, "comparison.png")
+    plot_weight_trajectory(weights, names, "weights.png")  # weights: (T, K)
 """
 
 from __future__ import annotations
@@ -8,17 +12,21 @@ from __future__ import annotations
 import os
 from typing import Dict, List
 
-import numpy as np
-
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 
+def _make_parent(path: str) -> None:
+    """Create the directory a file will be written to."""
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+
+
 def plot_method_comparison(results: Dict[str, List[float]], out_path: str, title: str = "Team return by method"):
     """``results``: {method_name: [per-episode returns]}."""
-    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    _make_parent(out_path)
     names = list(results.keys())
     means = [float(np.mean(results[n])) for n in names]
     stds = [float(np.std(results[n])) for n in names]
@@ -32,8 +40,11 @@ def plot_method_comparison(results: Dict[str, List[float]], out_path: str, title
     plt.close(fig)
 
 
-def plot_crossplay_matrix(names: List[str], matrix: np.ndarray, out_path: str, title: str = "Cross-play compatibility matrix"):
-    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+def plot_crossplay_matrix(
+    names: List[str], matrix: np.ndarray, out_path: str, title: str = "Cross-play compatibility matrix"
+):
+    """``matrix[i, j]``: return of member i in slot 0 with member j in slot 1."""
+    _make_parent(out_path)
     fig, ax = plt.subplots(figsize=(1.2 * len(names) + 2, 1.2 * len(names) + 2))
     im = ax.imshow(matrix, cmap="viridis")
     ax.set_xticks(range(len(names)))
@@ -52,9 +63,11 @@ def plot_crossplay_matrix(names: List[str], matrix: np.ndarray, out_path: str, t
     plt.close(fig)
 
 
-def plot_weight_trajectory(weight_history: np.ndarray, policy_names: List[str], out_path: str, title: str = "Ensemble weights over an episode"):
+def plot_weight_trajectory(
+    weight_history: np.ndarray, policy_names: List[str], out_path: str, title: str = "Ensemble weights over an episode"
+):
     """``weight_history``: (T, K) array of weights over time."""
-    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    _make_parent(out_path)
     fig, ax = plt.subplots(figsize=(7, 4))
     for k, name in enumerate(policy_names):
         ax.plot(weight_history[:, k], label=name)
@@ -70,7 +83,7 @@ def plot_weight_trajectory(weight_history: np.ndarray, policy_names: List[str], 
 
 def plot_family_comparison(rows: Dict[str, Dict[str, float]], out_path: str, title: str = "Team return by method"):
     """``rows``: {family: {"mean": ..., "std_across_seeds": ...}}, already sorted."""
-    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    _make_parent(out_path)
     names = list(rows.keys())
     means = [rows[n]["mean"] for n in names]
     stds = [rows[n]["std_across_seeds"] for n in names]
@@ -87,10 +100,15 @@ def plot_family_comparison(rows: Dict[str, Dict[str, float]], out_path: str, tit
     plt.close(fig)
 
 
-def plot_weight_trace_grid(traces: Dict[str, np.ndarray], policy_names: List[str], out_path: str, title: str = "Ensemble weights over an episode"):
+def plot_weight_trace_grid(
+    traces: Dict[str, np.ndarray],
+    policy_names: List[str],
+    out_path: str,
+    title: str = "Ensemble weights over an episode",
+):
     """``traces``: {partner: (T, K) weights}. Small multiples so that partner
     dependence and within-episode change are both visible at a glance."""
-    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    _make_parent(out_path)
     partners = list(traces.keys())
     cols = 5
     rows = int(np.ceil(len(partners) / cols))

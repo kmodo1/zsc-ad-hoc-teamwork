@@ -24,6 +24,12 @@ Contract details that differ from what the raw env returns, and why:
 * **Action masks.** ZSC-Eval policies were trained with
   ``use_available_actions=True``, so :meth:`legal_actions` must be passed to
   them at inference time or they do not behave as they did in training.
+
+Usage:
+    env = make_overcooked_env("unident_s")
+    obs = env.reset(seed=0)
+    result = env.step([0, 5])
+    result.team_reward  # 20 per soup delivered on this step
 """
 
 from __future__ import annotations
@@ -76,6 +82,8 @@ def build_overcooked_args(
 
 
 class ZSCEvalAdapter(TwoAgentEnv):
+    """The real Overcooked environment as a :class:`TwoAgentEnv`."""
+
     def __init__(self, raw_env):
         """``raw_env``: an already-constructed
         ``zsceval.envs.overcooked.Overcooked_Env.Overcooked`` instance.
@@ -90,9 +98,11 @@ class ZSCEvalAdapter(TwoAgentEnv):
         self._last_available_actions: Optional[np.ndarray] = None
 
     def _format_obs(self, both_agents_ob: Sequence[np.ndarray]) -> np.ndarray:
+        """Undo the raw env's 255 scaling and flatten each agent's grid."""
         return np.stack([np.asarray(o, dtype=np.float32).reshape(-1) / 255.0 for o in both_agents_ob], axis=0)
 
     def reset(self, seed: Optional[int] = None) -> np.ndarray:
+        """Start an episode. Returns flattened, unscaled observations (2, obs_dim)."""
         if seed is not None:
             # NOTE: this reseeds the *global* torch/numpy/random RNGs (see
             # zsceval.utils.train_util.setup_seed). The env itself is
@@ -105,6 +115,7 @@ class ZSCEvalAdapter(TwoAgentEnv):
         return self._format_obs(both_agents_ob)
 
     def step(self, actions: List[int]) -> StepResult:
+        """Advance one timestep; ``team_reward`` is the sparse reward."""
         raw_actions = [[int(a)] for a in actions]
         both_agents_ob, _share_obs, reward, done, info, available_actions = self.raw_env.step(raw_actions)
         self._last_available_actions = np.asarray(available_actions, dtype=bool)
@@ -120,6 +131,7 @@ class ZSCEvalAdapter(TwoAgentEnv):
         )
 
     def legal_actions(self) -> np.ndarray:
+        """Action masks of the current state, (2, num_actions)."""
         if self._last_available_actions is None:
             return np.ones((self.num_agents, self.num_actions), dtype=bool)
         return self._last_available_actions
@@ -132,6 +144,7 @@ class _NoShareObsOvercooked:
     """
 
     def _gen_share_observation(self, state):
+        """Replaces the raw env's method."""
         return None
 
 
@@ -155,5 +168,12 @@ def make_overcooked_env(
     args = build_overcooked_args(layout_name, horizon, reward_shaping_factor, random_index)
     # baselines_reproducible=False: otherwise construction calls np.random.seed(0).
     # stuck_time=0: "stuck" bookkeeping is only used by ZSC-Eval's own scripted agents.
-    raw_env = _Env(args, run_dir=None, baselines_reproducible=False, featurize_type=("ppo", "ppo"), stuck_time=0, evaluation=evaluation)
+    raw_env = _Env(
+        args,
+        run_dir=None,
+        baselines_reproducible=False,
+        featurize_type=("ppo", "ppo"),
+        stuck_time=0,
+        evaluation=evaluation,
+    )
     return ZSCEvalAdapter(raw_env)
